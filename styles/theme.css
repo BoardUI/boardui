@@ -304,6 +304,10 @@
   --color-button-ghost-disabled-foreground:       var(--color-accent-300);
   --color-dropdown-item-hover-background:        var(--color-neutral-100);
   --color-kbd-background:                        var(--color-neutral-300);
+  /* Kbd on a raised white surface (menus, the command palette): one step
+   * lighter than the default chip, which sits on the neutral-200 sidebar
+   * search pills. Dark keeps the default chip. */
+  --color-kbd-subtle-background:                 var(--color-neutral-200);
   --color-kbd-foreground:                        var(--color-neutral-500);
   --color-docs-file-chip-background:             var(--color-purple-50);
   --color-docs-file-chip-border:                 var(--color-purple-100);
@@ -502,6 +506,7 @@
   --color-button-ghost-disabled-foreground:       var(--color-neutral-600);
   --color-dropdown-item-hover-background:        color-mix(in srgb, var(--color-neutral-700) 60%, transparent);
   --color-kbd-background:                        var(--color-neutral-700);
+  --color-kbd-subtle-background:                 var(--color-neutral-700);
   --color-kbd-foreground:                        var(--color-neutral-400);
   --color-docs-file-chip-background:             color-mix(in srgb, var(--color-purple-950) 50%, transparent);
   --color-docs-file-chip-border:                 var(--color-purple-800);
@@ -747,6 +752,7 @@
   --color-button-ghost-disabled-foreground:       var(--color-button-ghost-disabled-foreground);
   --color-dropdown-item-hover-background:        var(--color-dropdown-item-hover-background);
   --color-kbd-background:                        var(--color-kbd-background);
+  --color-kbd-subtle-background:                 var(--color-kbd-subtle-background);
   --color-kbd-foreground:                        var(--color-kbd-foreground);
   --color-docs-file-chip-background:             var(--color-docs-file-chip-background);
   --color-docs-file-chip-border:                 var(--color-docs-file-chip-border);

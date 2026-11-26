@@ -19,7 +19,9 @@ export function useCountUp(target: number, duration = 320) {
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
+      // The first frame's timestamp can precede `start`, read mid-frame in
+      // this effect; below 0 the ease would overshoot away from the target.
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
       const value = Math.round(from + (target - from) * easeOutCubic(t));
       fromRef.current = value;
       setDisplay(value);

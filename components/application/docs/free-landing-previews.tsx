@@ -48,7 +48,7 @@ export function SidebarPreview() {
 export function DropdownPreview() {
   const localize = useTemplateCopy();
   return localize((
-    <div className="absolute top-5 left-1/2 flex min-h-[235px] w-[266px] -translate-x-1/2 flex-col rounded-2xl border border-border-button-default bg-background-primary-default p-2.5 shadow-dropdown transition-transform duration-[700ms] ease-[cubic-bezier(.22,1,.36,1)] [transition-delay:250ms] sm:group-hover/card:-translate-y-[58px] sm:group-hover/card:[transition-delay:0ms]">
+    <div className="absolute top-5 left-1/2 flex w-[266px] -translate-x-1/2 flex-col rounded-[14px] border border-border-button-default bg-background-primary-default p-1 shadow-dropdown transition-transform duration-[700ms] ease-[cubic-bezier(.22,1,.36,1)] [transition-delay:250ms] sm:group-hover/card:-translate-y-[10px] sm:group-hover/card:[transition-delay:0ms]">
       <AccountMenuContent onSelect={() => {}} />
     </div>
   ));

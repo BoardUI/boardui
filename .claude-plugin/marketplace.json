@@ -1,0 +1,15 @@
+{
+  "name": "boardui",
+  "description": "BoardUI's agent skill and MCP server for Claude Code.",
+  "owner": {
+    "name": "BoardUI",
+    "url": "https://www.boardui.com"
+  },
+  "plugins": [
+    {
+      "name": "boardui",
+      "source": "./plugins/boardui",
+      "description": "Build UIs with BoardUI, the React + Tailwind CSS v4 design system for dashboards and agentic interfaces: an agent skill that teaches the components, tokens and patterns, plus the BoardUI MCP server for browsing and installing components."
+    }
+  ]
+}

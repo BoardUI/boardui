@@ -20,10 +20,13 @@ import { cx } from "@/utils/cx";
  * Figma source: Board UI → sidebar account menu (node 3828:3895).
  *
  * Dropdown opened from the sidebar's workspace switcher (avatar + name +
- * chevron) at the top. Floats to the right of the sidebar with the same panel
- * surface and appear animation as the team menu: white, 1px border, radius 16,
- * p 10, shadow/dropdown. Lists the users with access (20px tinted-initial
- * avatars + name), a full-bleed divider, then "Add user" / "Manage" actions.
+ * chevron) at the top. Floats to the right of the sidebar with the team
+ * menu's surface and appear animation (white, 1px border, shadow/dropdown) in
+ * BoardUI's compact dropdown: radius 14 at 4px padding. Lists the users with
+ * access (20px tinted-initial avatars + name), a full-bleed divider, then
+ * "Add user" / "Manage" actions. Rows and the divider keep the panel's 4px
+ * rhythm, the buttons sit 6px in; rows (10px) and buttons (8px) both stay
+ * concentric in the 14px panel.
  */
 
 type AvatarColor = "neutral" | "lime" | "pink";
@@ -85,7 +88,7 @@ export function AccountMenuContent({ onSelect }: { onSelect: () => void }) {
   return localize((
     <>
       {/* Users with access */}
-      <div className="flex w-full flex-col gap-1.5 pt-[5px]">
+      <div className="flex w-full flex-col gap-1 pt-1">
         <span className="px-2 text-body-medium text-text-secondary">Users with access</span>
         <div className="flex w-full flex-col gap-1">
           {USERS.map((user) => (
@@ -94,12 +97,12 @@ export function AccountMenuContent({ onSelect }: { onSelect: () => void }) {
         </div>
       </div>
 
-      {/* Divider centered in the 28px gap between the list and the actions */}
-      <div className="-mx-2.5 my-3.5 h-px bg-border-button-default" />
+      {/* Full-bleed divider, 4px from the list and the actions */}
+      <div className="-mx-1 my-1 h-px bg-border-button-default" />
 
-      {/* Actions — pb-2 makes the space below the buttons match their
-          left/right inset (panel p-2.5 + row px-2 = 18px on every side). */}
-      <div className="flex w-full items-center gap-3 px-2 pb-2">
+      {/* Actions — 6px from the divider, the panel's edges and each other;
+          the buttons' 8px radius stays concentric in the 14px panel. */}
+      <div className="flex w-full items-center gap-1.5 p-0.5">
         <Button variant="secondary" size="small" leadingIcon={RiAddFill} className="flex-1" onClick={onSelect}>
           Add user
         </Button>
@@ -187,7 +190,7 @@ export function DashboardUserMenu({
         offset={8}
         className={cx(
           "w-[265px] max-w-[calc(100vw-32px)] origin-top-left overflow-y-auto",
-          "rounded-2xl border border-border-button-default bg-background-primary-default p-2.5 shadow-dropdown",
+          "rounded-[14px] border border-border-button-default bg-background-primary-default p-1 shadow-dropdown",
           "transition duration-150 ease-out",
           "data-[entering]:opacity-0 data-[entering]:scale-95 data-[entering]:blur-[2px]",
           "data-[exiting]:opacity-0 data-[exiting]:scale-95 data-[exiting]:blur-[2px]",

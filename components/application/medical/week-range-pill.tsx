@@ -10,8 +10,9 @@ import { cx } from "@/utils/cx";
  *  buttons (see `MonthPanel` in date-picker/shared). */
 const NAV_BUTTON = cx(
   "flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[3px] text-text-secondary outline-none",
-  "transition-colors duration-150 ease hover:bg-background-secondary-hover",
+  "transition-[background-color,opacity] duration-150 ease hover:bg-background-secondary-hover",
   "focus-visible:ring-2 focus-visible:ring-border-focus-ring",
+  "disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent",
 );
 
 /**
@@ -67,7 +68,8 @@ function AnimatedLabel({ label }: { label: string }) {
  * Figma source: Board UI → medical profile dashboard → "Month 1" pill (e.g.
  * node 3950:5720 for the "29 Jun - 5 Jul" week variant, node 3950:5897 for
  * the "December" month variant on Most active days) — same 151×32 chrome
- * for both.
+ * for both. 151px is a minimum, not a fixed width: a longer label (a wide
+ * week, or a translation) grows the pill instead of being clipped.
  *
  * Pass `onPrev`/`onNext` to make the chevrons real buttons (the Most active
  * days month switcher); omit them for the decorative static pill used by
@@ -77,12 +79,17 @@ export function WeekRangePill({
   label,
   onPrev,
   onNext,
+  prevDisabled,
+  nextDisabled,
   className,
 }: {
   label: string;
   onPrev?: () => void;
   onNext?: () => void;
-  /** Override the default 151px width (e.g. the narrower month switcher). */
+  /** Dims a chevron and stops it at the end of the range (e.g. no weeks after this one). */
+  prevDisabled?: boolean;
+  nextDisabled?: boolean;
+  /** Override the default 151px minimum width (e.g. the narrower month switcher). */
   className?: string;
 }) {
   const localize = useTemplateCopy();
@@ -90,12 +97,12 @@ export function WeekRangePill({
   return localize((
     <div
       className={cx(
-        "flex h-8 w-[151px] shrink-0 items-center justify-between gap-1 rounded-2lg border border-border-button-default bg-background-primary-default px-1 py-1 shadow-xs",
+        "flex h-8 min-w-[151px] shrink-0 items-center justify-between gap-1 rounded-2lg border border-border-button-default bg-background-primary-default px-1 py-1 shadow-xs",
         className,
       )}
     >
       {interactive ? (
-        <button type="button" aria-label="Previous" onClick={onPrev} className={NAV_BUTTON}>
+        <button type="button" aria-label="Previous" onClick={onPrev} disabled={prevDisabled} className={NAV_BUTTON}>
           <ChevronLeft16 />
         </button>
       ) : (
@@ -113,7 +120,7 @@ export function WeekRangePill({
         </span>
       )}
       {interactive ? (
-        <button type="button" aria-label="Next" onClick={onNext} className={NAV_BUTTON}>
+        <button type="button" aria-label="Next" onClick={onNext} disabled={nextDisabled} className={NAV_BUTTON}>
           <ChevronRight16 />
         </button>
       ) : (

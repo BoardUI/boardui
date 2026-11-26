@@ -1,0 +1,31 @@
+{
+  "name": "boardui",
+  "version": "2026.11.26",
+  "description": "Build UIs with BoardUI, the React + Tailwind CSS v4 design system for dashboards and agentic interfaces: an agent skill that teaches the components, tokens and patterns, plus the BoardUI MCP server for browsing and installing components.",
+  "author": {
+    "name": "BoardUI",
+    "url": "https://www.boardui.com"
+  },
+  "homepage": "https://www.boardui.com/skill",
+  "repository": "https://github.com/BoardUI/boardui",
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "react",
+    "tailwind",
+    "ui",
+    "components",
+    "dashboard",
+    "agentic-ui"
+  ],
+  "mcpServers": {
+    "boardui": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "boardui@latest",
+        "mcp"
+      ]
+    }
+  }
+}

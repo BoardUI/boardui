@@ -577,7 +577,7 @@ function SetupNotice({ onSkip }: { onSkip: () => void }) {
           <li>Open your project on Vercel, then Settings, then Environment Variables.</li>
           <li>
             Add <code className="text-text-primary">AI_API_KEY</code> with a key from OpenAI,
-            Anthropic, Google, OpenRouter, or Vercel AI Gateway.
+            Anthropic, Google, OpenRouter, Groq, xAI or Vercel AI Gateway.
           </li>
           <li>Redeploy.</li>
         </ol>

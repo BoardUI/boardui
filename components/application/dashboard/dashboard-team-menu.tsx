@@ -25,7 +25,7 @@ import {
 } from "react-aria-components";
 import { ThemeToggle } from "@/components/application/theme/theme-toggle";
 import { Avatar } from "@/components/base/avatar/avatar";
-import { Badge } from "@/components/base/badges/badge";
+import { Counter } from "@/components/base/badges/counter";
 import { ChevronDownSmall } from "@/components/foundations/icons/chevrons";
 import { cx } from "@/utils/cx";
 
@@ -123,12 +123,12 @@ function TeamMenuItem({ icon: Icon, label, badge, isSelected, onSelect }: MenuRo
         <span className="truncate text-body-medium text-text-primary">{label}</span>
       </span>
       {badge && (
-        <Badge
+        <Counter
           color="neutral"
           className="bg-team-menu-count-background text-team-menu-count-foreground"
         >
           {badge}
-        </Badge>
+        </Counter>
       )}
     </AriaButton>
   ));

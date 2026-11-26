@@ -41,6 +41,7 @@ import {
   SegmentedControlItem,
 } from "@/components/base/segmented-control/segmented-control";
 import { Select, SelectItem } from "@/components/base/select/select";
+import { Skeleton } from "@/components/base/skeleton/skeleton";
 import type { SelectSize } from "@/components/base/select/select";
 import {
   Table,
@@ -60,6 +61,12 @@ import { cx } from "@/utils/cx";
  * @tanstack/react-table instance, styled to match the dashboard template's
  * customers table (node 3731:3201). TanStack owns sorting / pagination / row
  * selection; the price/product/region/search filters pre-filter the rows.
+ *
+ * `isLoading` swaps the body for a page of Skeleton rows: the header stays,
+ * and each cell holds a placeholder the size of what lands there (checkbox,
+ * avatar and name, the purchase select, the status and price chips, the date,
+ * the three actions) at either density, so the rows keep their 59px / 45px
+ * height and nothing moves when the data arrives. The rows then fade in.
  */
 
 type StatusColor = "lime" | "yellow" | "rose" | "cyan";
@@ -171,6 +178,19 @@ const CUSTOMERS: Customer[] = (() => {
 })();
 
 const PER_PAGE = 8;
+
+/** Placeholder widths per loading row, varied a little so the rows read as
+ *  data on its way rather than one stamped shape. */
+const LOADING_WIDTHS = [
+  { nameWidth: "w-28", statusWidth: "w-[108px]", priceWidth: "w-[57px]" },
+  { nameWidth: "w-24", statusWidth: "w-[124px]", priceWidth: "w-12" },
+  { nameWidth: "w-32", statusWidth: "w-[68px]", priceWidth: "w-[57px]" },
+  { nameWidth: "w-[104px]", statusWidth: "w-[84px]", priceWidth: "w-11" },
+  { nameWidth: "w-20", statusWidth: "w-[108px]", priceWidth: "w-[52px]" },
+  { nameWidth: "w-28", statusWidth: "w-[124px]", priceWidth: "w-12" },
+  { nameWidth: "w-24", statusWidth: "w-[68px]", priceWidth: "w-[57px]" },
+  { nameWidth: "w-[116px]", statusWidth: "w-[84px]", priceWidth: "w-11" },
+];
 
 function PurchaseSelect({
   value,
@@ -286,11 +306,14 @@ function RowMoreMenu({ name }: { name: string }) {
 export function DataTableExample({
   showSizeToggle = true,
   pageSize = PER_PAGE,
+  isLoading = false,
 }: {
   /** Show the Normal / Compact density control below the table. */
   showSizeToggle?: boolean;
   /** Rows per page - the landing collage shows the 5-row crop from Figma. */
   pageSize?: number;
+  /** Shows a page of Skeleton rows in place of the data, with the header in place. */
+  isLoading?: boolean;
 } = {}) {
   const localize = useTemplateCopy();
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -302,6 +325,14 @@ export function DataTableExample({
   const [query, setQuery] = useState("");
   const [size, setSize] = useState<TableSize>("md");
   const avatarSize = size === "sm" ? "xs" : "sm";
+  // Rows fade in once data replaces the placeholders, and only then: paging
+  // through loaded data stays instant.
+  const [lastLoading, setLastLoading] = useState(isLoading);
+  const [revealRows, setRevealRows] = useState(false);
+  if (lastLoading !== isLoading) {
+    setLastLoading(isLoading);
+    setRevealRows(!isLoading);
+  }
 
   const data = useMemo(() => {
     const bucket = PRICE_BUCKETS.find((b) => b.id === priceFilter) ?? PRICE_BUCKETS[0];
@@ -420,6 +451,7 @@ export function DataTableExample({
   return localize((
     <div className="flex w-full flex-col items-center gap-5">
     <section
+      aria-busy={isLoading || undefined}
       className={cx(
         "flex w-full flex-col rounded-2xl border border-border-table pt-2",
         totalPages > 1 ? "pb-3" : "pb-0",
@@ -429,9 +461,15 @@ export function DataTableExample({
       <div className="flex w-full flex-col items-start gap-3 px-3 py-1 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col justify-center">
           <p className="text-body-medium whitespace-nowrap text-text-tertiary">Total Results</p>
-          <p className="text-body-medium whitespace-nowrap text-text-primary">
-            {data.length.toLocaleString()} customers
-          </p>
+          {isLoading ? (
+            <span className="flex h-5 items-center">
+              <Skeleton shape="text" className="h-3.5 w-24" />
+            </span>
+          ) : (
+            <p className="text-body-medium whitespace-nowrap text-text-primary">
+              {data.length.toLocaleString()} customers
+            </p>
+          )}
         </div>
         <div className="-mx-3 flex w-[calc(100%+1.5rem)] items-center gap-2.5 overflow-x-auto px-3 sm:mx-0 sm:w-auto sm:flex-wrap sm:justify-end sm:overflow-visible sm:px-0">
           <Select
@@ -518,8 +556,9 @@ export function DataTableExample({
                       <Checkbox
                         slot={null}
                         aria-label="Select all customers on this page"
-                        isSelected={table.getIsAllPageRowsSelected()}
-                        isIndeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}
+                        isDisabled={isLoading}
+                        isSelected={!isLoading && table.getIsAllPageRowsSelected()}
+                        isIndeterminate={!isLoading && table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}
                         onChange={(v) => table.toggleAllPageRowsSelected(!!v)}
                       />
                       <button
@@ -554,12 +593,44 @@ export function DataTableExample({
               </div>
             )}
           >
-            {rows.map((row) => {
+            {isLoading ? LOADING_WIDTHS.slice(0, pageSize).map((widths, index) => (
+              // Cells carry no ids: one shared with a column replaces that
+              // column in React Aria's collection.
+              <TableRow key={`loading-${index}`} id={`loading-${index}`}>
+                <TableCell className={colWidths.name}>
+                  <div className="flex items-center gap-2">
+                    <Skeleton className="size-4 shrink-0 rounded-sm" />
+                    <Skeleton shape="circle" className={cx("shrink-0", size === "sm" ? "size-5" : "size-6")} />
+                    <Skeleton shape="text" className={cx("h-3.5", widths.nameWidth)} />
+                  </div>
+                </TableCell>
+                <TableCell className={colWidths.purchase}>
+                  <Skeleton className={cx("rounded-2lg", size === "sm" ? "h-7 w-[132px]" : "h-[38px] w-[142px]")} />
+                </TableCell>
+                <TableCell className={colWidths.status}>
+                  <Skeleton className={cx("h-6 rounded-md", widths.statusWidth)} />
+                </TableCell>
+                <TableCell className={colWidths.updatedTs}>
+                  <Skeleton shape="text" className="h-3.5 w-[88px]" />
+                </TableCell>
+                <TableCell className={colWidths.price}>
+                  <Skeleton className={cx("rounded-md", size === "sm" ? "h-6" : "h-7", widths.priceWidth)} />
+                </TableCell>
+                <TableCell className={colWidths.actions}>
+                  <div className="flex items-center justify-end gap-2.5">
+                    <Skeleton className="size-8 rounded-2lg" />
+                    <Skeleton className="size-8 rounded-2lg" />
+                    <Skeleton className="size-8 rounded-2lg" />
+                  </div>
+                </TableCell>
+              </TableRow>
+            )) : rows.map((row) => {
               const selected = row.getIsSelected();
               return (
                 <TableRow
                   key={row.id}
                   id={row.id}
+                  className={revealRows ? "transition-opacity duration-300 ease-out starting:opacity-0" : undefined}
                   style={
                     selected
                       ? { backgroundColor: "var(--color-background-secondary-default)" }
@@ -580,7 +651,10 @@ export function DataTableExample({
 
       {/* Pagination footer */}
       {totalPages > 1 && (
-        <div className="border-t border-separator-border px-3 pt-3">
+        <div
+          inert={isLoading}
+          className={cx("border-t border-separator-border px-3 pt-3 transition-opacity duration-200", isLoading && "opacity-50")}
+        >
           <Pagination
             page={pagination.pageIndex + 1}
             totalPages={totalPages}

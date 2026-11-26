@@ -28,7 +28,7 @@ import {
 } from "@remixicon/react";
 import { SettingsModal } from "@/components/application/settings/settings-modal";
 import { ThemeToggle } from "@/components/application/theme/theme-toggle";
-import { Badge } from "@/components/base/badges/badge";
+import { Counter } from "@/components/base/badges/counter";
 import { CloseButton } from "@/components/base/buttons/close-button";
 import { Kbd } from "@/components/base/kbd/kbd";
 import { cx } from "@/utils/cx";
@@ -203,7 +203,7 @@ function NavRows({
           collapsed={collapsed}
           badge={
             item.badge !== undefined ? (
-              <Badge color={isSelected ? "primary" : "neutral"}>{item.badge}</Badge>
+              <Counter color={isSelected ? "primary" : "neutral"}>{item.badge}</Counter>
             ) : undefined
           }
         />

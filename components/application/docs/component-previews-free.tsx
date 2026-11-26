@@ -39,6 +39,25 @@ import { SocialButton } from "@/components/base/social-button/social-button";
 import { Switch } from "@/components/base/switch/switch";
 import { Textarea } from "@/components/base/textarea/textarea";
 import { TreeViewPreview } from "@/components/application/docs/tree-view-preview";
+import { ModalPreviewCard } from "@/components/application/docs/modal-preview";
+import { DrawerPreviewCard } from "@/components/application/docs/drawer-preview";
+import { PopoverPreviewCard } from "@/components/application/docs/popover-preview";
+import { ComboBoxPreviewCard } from "@/components/application/docs/combobox-preview";
+import { ToastPreviewCard } from "@/components/application/docs/toast-preview";
+import { AccordionPreviewCard } from "@/components/application/docs/accordion-preview";
+import { SpinnerPreviewCard } from "@/components/application/docs/spinner-preview";
+import { ProgressPreviewCard } from "@/components/application/docs/progress-preview";
+import { MeterPreviewCard } from "@/components/application/docs/meter-preview";
+import { SkeletonPreviewCard } from "@/components/application/docs/skeleton-preview";
+import { CommandPalettePreviewCard } from "@/components/application/docs/command-palette-preview";
+import { TokenInputPreviewCard } from "@/components/application/docs/token-input-preview";
+import { ContextMenuPreviewCard } from "@/components/application/docs/context-menu-preview";
+import { SearchFieldPreviewCard } from "@/components/application/docs/search-field-preview";
+import { NumberFieldPreviewCard } from "@/components/application/docs/number-field-preview";
+import { TimeFieldPreviewCard } from "@/components/application/docs/time-field-preview";
+import { TagGroupPreviewCard } from "@/components/application/docs/tag-group-preview";
+import { DateCalendarPreviewCard } from "@/components/application/docs/date-calendar-preview";
+import { ColorPickerPreviewCard } from "@/components/application/docs/color-picker-preview";
 import { DataGridExample } from "@/components/application/docs/examples/data-grid-example";
 import { TOOLTIP_CARETS } from "@/components/base/tooltip/tooltip";
 import { cx } from "@/utils/cx";
@@ -121,7 +140,6 @@ const SCALED_FIT: Record<number, string> = {
   404: "[--sc-fit:min(calc((100cqw_-_16px)*0.92),404px)] sm:[--sc-fit:min(calc((100cqw_-_16px)*1),404px)]",
   560: "[--sc-fit:min(calc((100cqw_-_16px)*0.92),560px)] sm:[--sc-fit:min(calc((100cqw_-_16px)*1),560px)]",
   648: "[--sc-fit:min(calc((100cqw_-_16px)*0.92),648px)] sm:[--sc-fit:min(calc((100cqw_-_16px)*1),648px)]",
-  960: "[--sc-fit:min(calc((100cqw_-_16px)*0.92),960px)] sm:[--sc-fit:min(calc((100cqw_-_16px)*1),960px)]",
 };
 
 /**
@@ -816,8 +834,24 @@ export const FREE_PREVIEW_OPTIONS: Record<string, PreviewOptions> = {
   "/components/chat-starter": TEMPLATE_CARD,
 };
 
+/**
+ * The grid framed like the Data Table preview: on desktop it is painted at its
+ * real 960px width and cropped to its top-left corner, so the cells read at
+ * their true size; narrower screens keep scaling it to fit.
+ */
+function DataGridPreview() {
+  const localize = useTemplateCopy();
+  return localize((
+    <div className="absolute top-[15px] end-4 start-4 h-[212px] overflow-hidden rounded-[6px] xl:end-auto xl:start-[15px] xl:h-[179px] xl:w-[275px]">
+      <div className="w-[960px] origin-top-left rtl:origin-top-right scale-[calc((100cqw-32px)/960)] xl:scale-100">
+        <DataGridExample rowCount={48} showTitle={false} height={264} />
+      </div>
+    </div>
+  ));
+}
+
 export const FREE_COMPONENT_PREVIEWS: Partial<Record<PreviewHref, () => React.ReactElement>> = {
-  "/components/data-grid": () => <Scaled width={960}><DataGridExample rowCount={48} showTitle={false} height={264} /></Scaled>,
+  "/components/data-grid": DataGridPreview,
   "/components/data-table": DataTablePreview,
   "/components/stat-cards": () => (
     <Scaled width={330} insetRight>
@@ -969,6 +1003,7 @@ export const FREE_COMPONENT_PREVIEWS: Partial<Record<PreviewHref, () => React.Re
       <SettingsGeneral planArtSrc="/templates/settings-plan-art.png" />
     </InlineScaled>
   ),
+  "/components/accordion": AccordionPreviewCard,
   "/components/announcement": () => (
     <Center>
       <div className="w-full max-w-[260px]">
@@ -1124,6 +1159,16 @@ export const FREE_COMPONENT_PREVIEWS: Partial<Record<PreviewHref, () => React.Re
       </div>
     </Center>
   ),
+  "/components/combobox": ComboBoxPreviewCard,
+  "/components/command-palette": CommandPalettePreviewCard,
+  "/components/token-input": TokenInputPreviewCard,
+  "/components/context-menu": ContextMenuPreviewCard,
+  "/components/search-field": SearchFieldPreviewCard,
+  "/components/number-field": NumberFieldPreviewCard,
+  "/components/time-field": TimeFieldPreviewCard,
+  "/components/tag-group": TagGroupPreviewCard,
+  "/components/date-calendar": DateCalendarPreviewCard,
+  "/components/color-picker": ColorPickerPreviewCard,
   "/components/divider": () => (
     <Center>
       <div className="flex w-full max-w-[220px] flex-col gap-5">
@@ -1132,6 +1177,7 @@ export const FREE_COMPONENT_PREVIEWS: Partial<Record<PreviewHref, () => React.Re
       </div>
     </Center>
   ),
+  "/components/drawer": DrawerPreviewCard,
   "/components/icon-button": () => (
     <Center>
       <div className="flex items-center gap-2">
@@ -1151,6 +1197,16 @@ export const FREE_COMPONENT_PREVIEWS: Partial<Record<PreviewHref, () => React.Re
       </div>
     </Center>
   ),
+  "/components/meter": MeterPreviewCard,
+  "/components/modal": () => (
+    <Center>
+      {/* The real 400px panel, scaled to the card: the surface keeps its
+          true proportions instead of a squeezed copy. */}
+      <div className="shrink-0 scale-[0.7]">
+        <ModalPreviewCard />
+      </div>
+    </Center>
+  ),
   "/components/pagination": () => (
     <Center>
       {/* Full width: the nav spreads Previous / pages / Next across it, and at
@@ -1160,6 +1216,8 @@ export const FREE_COMPONENT_PREVIEWS: Partial<Record<PreviewHref, () => React.Re
       </div>
     </Center>
   ),
+  "/components/popover": PopoverPreviewCard,
+  "/components/progress": ProgressPreviewCard,
   "/components/radio": RadioPreview,
   "/components/segmented-control": () => (
     <Center>
@@ -1171,6 +1229,7 @@ export const FREE_COMPONENT_PREVIEWS: Partial<Record<PreviewHref, () => React.Re
     </Center>
   ),
   "/components/select": SelectPreviewCard,
+  "/components/skeleton": SkeletonPreviewCard,
   "/components/slider": SliderPreview,
   "/components/social-button": () => (
     <Center>
@@ -1181,8 +1240,10 @@ export const FREE_COMPONENT_PREVIEWS: Partial<Record<PreviewHref, () => React.Re
       </div>
     </Center>
   ),
+  "/components/spinner": SpinnerPreviewCard,
   "/components/switch": SwitchPreview,
   "/components/textarea": TextareaPreviewCard,
+  "/components/toast": ToastPreviewCard,
   "/components/tooltip": TooltipPreviewCard,
   "/components/tree-view": () => <Scaled width={384} insetRight><TreeViewPreview compact /></Scaled>,
 };
