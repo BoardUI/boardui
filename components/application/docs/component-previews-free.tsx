@@ -20,7 +20,6 @@ import { Breadcrumb, BreadcrumbItem } from "@/components/base/breadcrumb/breadcr
 import { Button } from "@/components/base/buttons/button";
 import { ButtonGroup, ButtonGroupItem } from "@/components/base/buttons/button-group";
 import { CloseButton } from "@/components/base/buttons/close-button";
-import { IconButton } from "@/components/base/buttons/icon-button";
 import { LinkButton } from "@/components/base/buttons/link-button";
 import { Carousel, CarouselItem } from "@/components/base/carousel/carousel";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
@@ -807,6 +806,8 @@ export type PreviewOptions = {
     releaseOverflowAfter?: number;
     className?: string;
     previewClassName?: string;
+    /** The preview may draw over the whole card, caption included (see ShowcaseCard `cover`). */
+    cover?: boolean;
   };
 
 export const FREE_PREVIEW_OPTIONS: Record<string, PreviewOptions> = {
@@ -1000,7 +1001,7 @@ export const FREE_COMPONENT_PREVIEWS: Partial<Record<PreviewHref, () => React.Re
   "/components/agent-thinking": AgentThinkingPreview,
   "/components/settings-modal": () => (
     <InlineScaled width={560} factor={0.9}>
-      <SettingsGeneral planArtSrc="/templates/settings-plan-art.png" />
+      <SettingsGeneral planArtSrc="/templates/settings-plan-art.webp" />
     </InlineScaled>
   ),
   "/components/accordion": AccordionPreviewCard,
@@ -1178,15 +1179,6 @@ export const FREE_COMPONENT_PREVIEWS: Partial<Record<PreviewHref, () => React.Re
     </Center>
   ),
   "/components/drawer": DrawerPreviewCard,
-  "/components/icon-button": () => (
-    <Center>
-      <div className="flex items-center gap-2">
-        <IconButton icon={RiAddLine} aria-label="Add" />
-        <IconButton icon={RiSearchLine} aria-label="Search" />
-        <IconButton icon={RiDeleteBinLine} aria-label="Delete" />
-      </div>
-    </Center>
-  ),
   "/components/input": InputPreviewCard,
   "/components/input-otp": InputOtpPreviewCard,
   "/components/link-button": () => (

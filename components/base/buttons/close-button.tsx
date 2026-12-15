@@ -3,7 +3,7 @@ import { cx, sortCx } from "@/utils/cx";
 
 /**
  * Compact circular dismiss control — the "X" used to close announcements,
- * toasts, modals, and drawers. Companion to `IconButton`, but ships its own
+ * toasts, modals, and drawers. Companion to the icon-only `Button`, but ships its own
  * glyph (rather than taking an `icon` prop) so every consumer gets an
  * identical X with a stroke that's a true CSS pixel value per size, not a
  * scaled approximation.

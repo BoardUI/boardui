@@ -1,6 +1,6 @@
 {
   "name": "boardui",
-  "version": "2026.11.26",
+  "version": "2026.12.15",
   "description": "Build UIs with BoardUI, the React + Tailwind CSS v4 design system for dashboards and agentic interfaces: an agent skill that teaches the components, tokens and patterns, plus the BoardUI MCP server for browsing and installing components.",
   "author": {
     "name": "BoardUI",

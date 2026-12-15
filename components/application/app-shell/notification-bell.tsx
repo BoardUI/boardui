@@ -11,7 +11,7 @@ import {
   NotificationCenter,
   type NotificationCenterItem,
 } from "@/components/application/notification-center/notification-center";
-import { IconButton } from "@/components/base/buttons/icon-button";
+import { Button } from "@/components/base/buttons/button";
 import { useDismissOnOutsidePress } from "@/utils/use-dismiss-on-outside-press";
 
 /** The header's bell: unread count on the glyph, the notification center in a popover. */
@@ -31,9 +31,11 @@ export function NotificationBell({
   return localize((
     <>
       <span className="group relative inline-flex">
-        <IconButton
+        <Button
+          variant="secondary"
+          iconOnly
           ref={triggerRef}
-          icon={RiNotificationLine}
+          leadingIcon={RiNotificationLine}
           size="medium"
           aria-label="Notifications"
           aria-expanded={isOpen}

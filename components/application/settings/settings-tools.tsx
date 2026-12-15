@@ -34,6 +34,15 @@ import { SettingsCard, SettingsRow, SettingsSectionLabel } from "./settings-rows
  * transition from the Storage table.
  */
 
+/** The Model Context Protocol mark (its Simple Icons path), on currentColor. */
+function McpMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={cx("shrink-0", className)} fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M13.85 0a4.16 4.16 0 0 0-2.95 1.217L1.456 10.66a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l9.442-9.442a2.49 2.49 0 0 1 3.541 0 2.49 2.49 0 0 1 0 3.541L8.59 12.97l-.1.1a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l.1-.098 7.03-7.034a2.49 2.49 0 0 1 3.542 0l.049.05a2.49 2.49 0 0 1 0 3.54l-8.54 8.54a1.96 1.96 0 0 0 0 2.755l1.753 1.753a.835.835 0 0 0 1.18 0 .835.835 0 0 0 0-1.18l-1.753-1.753a.266.266 0 0 1 0-.394l8.54-8.54a4.185 4.185 0 0 0 0-5.9l-.05-.05a4.16 4.16 0 0 0-2.95-1.218c-.2 0-.401.02-.6.048a4.17 4.17 0 0 0-1.17-3.552A4.16 4.16 0 0 0 13.85 0m0 3.333a.84.84 0 0 0-.59.245L6.275 10.56a4.186 4.186 0 0 0 0 5.902 4.186 4.186 0 0 0 5.902 0L19.16 9.48a.835.835 0 0 0 0-1.18.835.835 0 0 0-1.18 0l-6.985 6.984a2.49 2.49 0 0 1-3.54 0 2.49 2.49 0 0 1 0-3.54l6.983-6.985a.835.835 0 0 0 0-1.18.84.84 0 0 0-.59-.245" />
+    </svg>
+  );
+}
+
 /* ------------------------------------------------------------------- data */
 
 type ServerStatus = "connected" | "error";
@@ -135,7 +144,7 @@ function ServerTile({ server }: { server: McpServer }) {
   ));
 }
 
-/** Bare "…" row action — quieter than IconButton on the grey card, same
+/** Bare "…" row action — quieter than an icon-only Button on the grey card, same
  *  hover language as the sidebar rows. Opens the shared dropdown menu. */
 function ServerMenu({ name }: { name: string }) {
   const localize = useTemplateCopy();
@@ -153,10 +162,10 @@ function ServerMenu({ name }: { name: string }) {
       >
         <RiMoreFill className="size-4 shrink-0" aria-hidden />
       </DropdownTrigger>
-      <DropdownPopover aria-label={`Actions for ${name}`} placement="bottom end" className="w-[180px] p-2">
+      <DropdownPopover aria-label={`Actions for ${name}`} placement="bottom end" variant="compact" className="w-[180px]">
         <DropdownGroup>
           {["Show output", "Refresh tools", "Remove server"].map((label) => (
-            <DropdownItem key={label} onSelect={() => setIsOpen(false)} className="px-2 py-1.5">
+            <DropdownItem key={label} onSelect={() => setIsOpen(false)}>
               <span className="truncate text-body-medium whitespace-nowrap text-text-primary">{label}</span>
             </DropdownItem>
           ))}
@@ -344,6 +353,7 @@ export function SettingsTools() {
           </Button>
         </div>
         <div className="flex w-full flex-col items-center gap-3 rounded-2xl bg-background-secondary-default px-6 py-8">
+          <McpMark className="size-6 text-foreground-icon-tertiary" />
           <div className="flex flex-col items-center gap-1 text-center">
             <p className="text-body-medium text-text-primary">No Team MCP Servers</p>
             <p className="max-w-[360px] text-body-2-regular text-text-secondary">

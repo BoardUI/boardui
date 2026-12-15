@@ -26,7 +26,6 @@ import { ProOfferCard } from "@/components/application/app-shell/pro-offer-card"
 import { Avatar } from "@/components/base/avatar/avatar";
 import { Breadcrumb, BreadcrumbItem } from "@/components/base/breadcrumb/breadcrumb";
 import { Button } from "@/components/base/buttons/button";
-import { IconButton } from "@/components/base/buttons/icon-button";
 import { cx } from "@/utils/cx";
 
 /**
@@ -117,7 +116,7 @@ export function AppShell({
   return localize((
     <div
       className={cx(
-        "relative flex h-dvh w-full gap-4 overflow-hidden bg-background-full p-3",
+        "relative flex h-dvh w-full gap-4 overflow-hidden bg-background-full p-3 lg:gap-6 lg:pe-6",
         className,
       )}
     >
@@ -162,8 +161,10 @@ export function AppShell({
             </Breadcrumb>
             <div className="flex w-full flex-wrap items-end justify-between gap-2">
               <div className="flex min-w-0 items-center gap-1.5">
-                <IconButton
-                  icon={navOpen ? RiCloseLine : RiMenuLine}
+                <Button
+                  variant="secondary"
+                  iconOnly
+                  leadingIcon={navOpen ? RiCloseLine : RiMenuLine}
                   size="medium"
                   aria-label="Open navigation"
                   onClick={() => setNavOpen((open) => !open)}

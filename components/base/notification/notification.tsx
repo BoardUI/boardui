@@ -217,6 +217,8 @@ export function Notification({
   const [dismissedState, setDismissed] = useState(false);
   const dismissed = dismissedProp || dismissedState;
   const Icon = icon ?? STATUS_ICON[status];
+  // A title with nothing under it sits level with the icon, and so does the close button.
+  const titleOnly = !description && !actions?.length;
   const hasIntro = introDelay !== undefined;
   const introDelayMs = (introDelay ?? 0) * 1000;
   const timed = Boolean(autoDismissDuration && autoDismissDuration > 0);
@@ -297,7 +299,7 @@ export function Notification({
             </span>
           )}
 
-          <div className={styles.content}>
+          <div className={cx(styles.content, titleOnly && "self-center")}>
             <div className={styles.header}>
               <p className={styles.title}>{title}</p>
               {timestamp ? <span className={styles.timestamp}>{timestamp}</span> : null}
@@ -325,7 +327,7 @@ export function Notification({
               size="xs"
               aria-label={closeLabel}
               onClick={() => setDismissed(true)}
-              className={styles.close}
+              className={cx(styles.close, titleOnly && "top-1/2 -translate-y-1/2")}
             />
           ) : null}
 

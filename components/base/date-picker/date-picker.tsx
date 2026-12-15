@@ -47,6 +47,10 @@ export interface DatePickerProps {
   value?: CalendarDate | null;
   defaultValue?: CalendarDate | null;
   onChange?: (value: CalendarDate | null) => void;
+  /** The earliest and latest day that can be picked. Days outside the
+   *  range are disabled, and Apply stays off for one typed into the chip. */
+  minValue?: CalendarDate;
+  maxValue?: CalendarDate;
   isDisabled?: boolean;
   className?: string;
   "aria-label"?: string;
@@ -62,6 +66,8 @@ export function DatePicker({
   value,
   defaultValue = null,
   onChange,
+  minValue,
+  maxValue,
   isDisabled,
   className,
   "aria-label": ariaLabel = "Date",
@@ -106,6 +112,11 @@ export function DatePicker({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- resync on the open transition only, not every committedValue change
   }, [isOpen]);
 
+  const outOfRange =
+    pendingValue !== null &&
+    ((minValue !== undefined && pendingValue.compare(minValue) < 0) ||
+      (maxValue !== undefined && pendingValue.compare(maxValue) > 0));
+
   const commit = (next: CalendarDate | null) => {
     if (!isControlled) setInternalValue(next);
     onChange?.(next);
@@ -145,7 +156,14 @@ export function DatePicker({
         className={popoverClassName}
       >
         <Dialog aria-label={ariaLabel} className="outline-none">
-          <Calendar key={openKey} aria-label={ariaLabel} value={pendingValue} onChange={setPendingValue}>
+          <Calendar
+            key={openKey}
+            aria-label={ariaLabel}
+            value={pendingValue}
+            onChange={setPendingValue}
+            minValue={minValue}
+            maxValue={maxValue}
+          >
             <div className="flex flex-col pt-2 pe-2 pb-3 ps-2">
               <MonthPanel offset={0} showPrev showNext />
               <div className="flex items-center justify-between pt-3 pe-4 ps-4">
@@ -174,7 +192,7 @@ export function DatePicker({
                   >
                     Cancel
                   </Button>
-                  <Button onClick={() => commit(pendingValue)} disabled={!pendingValue}>
+                  <Button onClick={() => commit(pendingValue)} disabled={!pendingValue || outOfRange}>
                     Apply
                   </Button>
                 </div>

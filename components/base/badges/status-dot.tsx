@@ -10,12 +10,17 @@ import { cx, sortCx } from "@/utils/cx";
  *   yellow → halo color/yellow/200, dot color/yellow/500
  *   indigo → halo color/indigo/100, dot color/indigo/500
  * In dark mode only the halo drops to 40% opacity; the center dot stays solid.
+ *
+ * `halo={false}` leaves the 6px dot on its own, for dense rows (a table cell
+ * beside its label) where the ring reads as a second mark.
  */
 
 type StatusDotColor = "green" | "yellow" | "indigo";
 
 export interface StatusDotProps extends HTMLAttributes<HTMLSpanElement> {
   color?: StatusDotColor;
+  /** The tinted ring around the dot. Without it the mark is the 6px dot alone. */
+  halo?: boolean;
   ref?: Ref<HTMLSpanElement>;
 }
 
@@ -33,7 +38,17 @@ const styles = sortCx({
   },
 });
 
-export function StatusDot({ color = "green", className, ref, ...props }: StatusDotProps) {
+export function StatusDot({ color = "green", halo = true, className, ref, ...props }: StatusDotProps) {
+  if (!halo) {
+    return (
+      <span
+        ref={ref}
+        aria-hidden
+        className={cx("inline-block size-1.5 shrink-0 rounded-full", styles.dot[color], className)}
+        {...props}
+      />
+    );
+  }
   return (
     <span
       ref={ref}

@@ -472,7 +472,7 @@ function ThreadRow({
 }
 
 /** DropdownTrigger is itself the button, so it is styled directly — putting an
- *  IconButton inside it would nest one button in another. */
+ *  an icon-only Button inside it would nest one button in another. */
 function RowMenu({
   title,
   isOpen,

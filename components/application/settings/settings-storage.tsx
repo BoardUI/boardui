@@ -19,7 +19,7 @@ import {
 } from "@remixicon/react";
 import { Focusable } from "react-aria-components";
 import { Chip } from "@/components/base/badges/chip";
-import { IconButton } from "@/components/base/buttons/icon-button";
+import { Button } from "@/components/base/buttons/button";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
 import {
   Dropdown,
@@ -232,7 +232,7 @@ function RowActionButton({ icon, label }: { icon: typeof RiDeleteBin6Line; label
   return localize((
     <TooltipTrigger delay={200}>
       <Focusable>
-        <IconButton icon={icon} size="small" aria-label={label} />
+        <Button variant="secondary" iconOnly leadingIcon={icon} size="small" aria-label={label} />
       </Focusable>
       <Tooltip size="md">{label}</Tooltip>
     </TooltipTrigger>
@@ -247,7 +247,7 @@ const MORE_MENU_ACTIONS = [
 
 /** The "⋮" action: tooltip on hover, contextual menu on click — same recipe
  *  as the customers table's more-menu (trigger styled as a small secondary
- *  IconButton because nesting the real one would nest <button>s). */
+ *  icon-only Button because nesting the real one would nest <button>s). */
 function RowMoreMenu({ name }: { name: string }) {
   const localize = useTemplateCopy();
   const [isOpen, setIsOpen] = useState(false);
@@ -257,21 +257,21 @@ function RowMoreMenu({ name }: { name: string }) {
         <DropdownTrigger
           aria-label={`More actions for ${name}`}
           className={cx(
-            "relative inline-flex size-8 shrink-0 items-center justify-center rounded-2lg",
+            "relative inline-flex size-8 shrink-0 items-center justify-center rounded-lg",
             "border border-border-button-default bg-background-primary-default text-foreground-icon-primary shadow-xs",
             "transition-[background-color,border-color,box-shadow,color] duration-150 ease",
             "hover:border-border-button-hover hover:bg-background-primary-hover",
             isOpen && "border-border-button-active bg-background-primary-active",
           )}
         >
-          <RiMore2Fill className="size-4 shrink-0" aria-hidden />
+          <RiMore2Fill className="size-[18px] shrink-0" aria-hidden />
         </DropdownTrigger>
         <Tooltip size="md">More actions</Tooltip>
       </TooltipTrigger>
-      <DropdownPopover aria-label={`More actions for ${name}`} placement="bottom end" className="w-[200px] p-2">
+      <DropdownPopover aria-label={`More actions for ${name}`} placement="bottom end" variant="compact" className="w-[200px]">
         <DropdownGroup>
           {MORE_MENU_ACTIONS.map(({ icon: Icon, label }) => (
-            <DropdownItem key={label} onSelect={() => setIsOpen(false)} className="px-2 py-1.5">
+            <DropdownItem key={label} onSelect={() => setIsOpen(false)}>
               <Icon className="size-[18px] shrink-0 text-foreground-icon-secondary" aria-hidden />
               <span className="truncate text-body-medium whitespace-nowrap text-text-primary">{label}</span>
             </DropdownItem>
@@ -478,6 +478,7 @@ export function SettingsStorage() {
             <Select
               aria-label="Filter by file type"
               className="shrink-0"
+              triggerClassName="h-9 py-0"
               selectedKey={kindFilter}
               onSelectionChange={(k) => {
                 setKindFilter(String(k));
@@ -496,6 +497,7 @@ export function SettingsStorage() {
             <Select
               aria-label="Order by"
               className="shrink-0"
+              triggerClassName="h-9 py-0"
               selectedKey={recency}
               onSelectionChange={(k) => {
                 setRecency(k as "newest" | "oldest");

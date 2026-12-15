@@ -77,12 +77,12 @@ export function parseChipDate(text: string): CalendarDate | null {
   return new CalendarDate(year, month, day);
 }
 
-export function DayCell(props: CalendarCellRenderProps & { isRange: boolean; showToday?: boolean }) {
+export function DayCell(props: CalendarCellRenderProps & { isRange: boolean; showToday?: boolean; fullWidth?: boolean }) {
   const { locale } = useLocale();
-  const { date, formattedDate, isSelected, isSelectionStart, isSelectionEnd, isHovered, isFocusVisible, isDisabled, isUnavailable, isToday, isOutsideMonth, isRange, showToday = false } = props;
+  const { date, formattedDate, isSelected, isSelectionStart, isSelectionEnd, isHovered, isFocusVisible, isDisabled, isUnavailable, isToday, isOutsideMonth, isRange, showToday = false, fullWidth = false } = props;
 
   if (isOutsideMonth) {
-    return <div className="size-8" />;
+    return <div className={fullWidth ? "h-9" : "size-8"} />;
   }
 
   const isWeekStart = isSameDay(date, startOfWeek(date, locale));
@@ -100,8 +100,10 @@ export function DayCell(props: CalendarCellRenderProps & { isRange: boolean; sho
   // extending half of it (6px) toward each selected neighbor — never past
   // the first/last column of a row, where there's no neighbor to bridge to.
   // Only meaningful for a RangeCalendar; a plain Calendar never bridges.
-  const extendStart = isRange && isSelected && !isSelectionStart && !isWeekStart;
-  const extendEnd = isRange && isSelected && !isSelectionEnd && !isWeekEnd;
+  // Full width, the columns touch (no horizontal gap), so there is nothing to
+  // bridge: the band runs edge to edge of each cell.
+  const extendStart = !fullWidth && isRange && isSelected && !isSelectionStart && !isWeekStart;
+  const extendEnd = !fullWidth && isRange && isSelected && !isSelectionEnd && !isWeekEnd;
 
   // The blue backgrounds fade in/out on opacity instead of popping instantly.
   // Both layers always render (geometry computed regardless of selection) so
@@ -113,7 +115,7 @@ export function DayCell(props: CalendarCellRenderProps & { isRange: boolean; sho
   // square in sync with the fade instead of snapping to square immediately
   // while the color is still visible.
   return (
-    <div className="relative size-8">
+    <div className={fullWidth ? "relative flex h-9 w-full justify-center" : "relative size-8"}>
       <span
         aria-hidden
         className={cx(
@@ -127,7 +129,8 @@ export function DayCell(props: CalendarCellRenderProps & { isRange: boolean; sho
       />
       <div
         className={cx(
-          "relative flex size-8 items-center justify-center rounded-lg outline-none",
+          "relative flex items-center justify-center rounded-lg outline-none",
+          fullWidth ? "size-9" : "size-8",
           !isSelected && isHovered && "bg-background-secondary-hover",
           "transition-colors duration-100 ease-out",
           isFocusVisible && "ring-2 ring-inset ring-border-focus-ring",
@@ -173,6 +176,7 @@ export function MonthPanel({
   bare = false,
   hideHeader = false,
   showToday = false,
+  fullWidth = false,
 }: {
   offset: number;
   showPrev?: boolean;
@@ -188,6 +192,10 @@ export function MonthPanel({
   hideHeader?: boolean;
   /** Mark today with a dot under its date (the standalone Calendar does). */
   showToday?: boolean;
+  /** Stretch to the container: the seven columns share the width equally,
+   *  the day cells grow to 36px, and the range band runs unbroken across
+   *  each week. Off, the panel keeps its fixed 326px. */
+  fullWidth?: boolean;
 }) {
   const { locale } = useLocale();
   // Works inside either a RangeCalendar (DateRangePicker) or a plain Calendar
@@ -209,7 +217,14 @@ export function MonthPanel({
   );
 
   return (
-    <div className={bare ? "w-[296px] shrink-0" : "w-[326px] shrink-0 rounded-2xl bg-background-primary-default p-[15px] shadow-xs"}>
+    <div
+      className={cx(
+        bare
+          ? "w-[296px] shrink-0"
+          : "w-[326px] shrink-0 rounded-2xl bg-background-primary-default p-[15px] shadow-xs",
+        fullWidth && "w-auto min-w-[280px] flex-1 shrink",
+      )}
+    >
       <div className="flex flex-col gap-5">
         {!hideHeader && (
           <div className="flex items-center justify-between">
@@ -239,12 +254,15 @@ export function MonthPanel({
         <CalendarGrid
           offset={{ months: offset }}
           weekdayStyle={latinWeekdays ? "short" : "narrow"}
-          className="-m-3 self-start border-separate outline-none"
-          style={{ borderSpacing: "12px 12px" }}
+          className={cx(
+            "border-separate outline-none",
+            fullWidth ? "-my-2 w-full table-fixed" : "-m-3 self-start",
+          )}
+          style={{ borderSpacing: fullWidth ? "0 8px" : "12px 12px" }}
         >
           <CalendarGridHeader>
             {(day) => (
-              <CalendarHeaderCell className="size-6 pb-0 text-center text-body-medium text-text-secondary">
+              <CalendarHeaderCell className={cx("pb-0 text-center text-body-medium text-text-secondary", fullWidth ? "h-6" : "size-6")}>
                 {latinWeekdays ? day.slice(0, 2) : day}
               </CalendarHeaderCell>
             )}
@@ -252,7 +270,7 @@ export function MonthPanel({
           <CalendarGridBody>
             {(date) => (
               <CalendarCell date={date} className="p-0 outline-none">
-                {(cellProps) => <DayCell {...cellProps} isRange={isRange} showToday={showToday} />}
+                {(cellProps) => <DayCell {...cellProps} isRange={isRange} showToday={showToday} fullWidth={fullWidth} />}
               </CalendarCell>
             )}
           </CalendarGridBody>

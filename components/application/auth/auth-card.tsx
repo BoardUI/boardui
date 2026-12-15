@@ -6,7 +6,7 @@ import { RiMailCheckLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
 import { Divider } from "@/components/base/divider/divider";
-import { Input } from "@/components/base/input/input";
+import { Input, type InputProps } from "@/components/base/input/input";
 import { InputOtp } from "@/components/base/input-otp/input-otp";
 import { LinkButton } from "@/components/base/buttons/link-button";
 import { SocialButton } from "@/components/base/social-button/social-button";
@@ -68,6 +68,15 @@ export interface AuthCardProps {
   codeLength?: number;
   /** `verify` only: fires once the last box is filled. */
   onComplete?: (code: string) => void;
+  /**
+   * `verify` only: the code, controlled, with `onCodeChange`. Lets the host
+   * clear the boxes after a wrong code. Without it the card keeps its own.
+   */
+  code?: string;
+  /** `verify` only: every change to the code, typed, pasted or autofilled. */
+  onCodeChange?: (code: string) => void;
+  /** `verify` only: marks the boxes as wrong, e.g. after the server turned the code down. */
+  codeInvalid?: boolean;
   /** `verify` only: the resend action. */
   onResend?: () => void;
   /** How the provider buttons are arranged. Defaults to `stacked`. */
@@ -93,11 +102,61 @@ export interface AuthCardProps {
   confirmPassword?: boolean;
   /** Small print under the card, outside its border. */
   footnote?: ReactNode;
+  /**
+   * Sign-up only, without `footnote`: the terms line under the button, inside
+   * the card, in place of the default sentence (for example with links to
+   * your own terms and privacy pages).
+   */
+  terms?: ReactNode;
+  /**
+   * Right under the submit button, inside the form: the error or notice from
+   * the last try, where the eye already is after pressing the button.
+   */
+  status?: ReactNode;
+  /**
+   * `signin` and `signup`: right above the submit button, inside the form, so
+   * it also sits above the provider buttons. For an opt-in checkbox, say,
+   * whose choice should hold for every way in: control it yourself, since
+   * the provider buttons are not part of the form.
+   */
+  beforeSubmit?: ReactNode;
   /** Fires with the form's own FormData; wire it to your auth library. */
   onSubmit?: (data: FormData) => void;
   onProvider?: (provider: SocialProvider) => void;
   /** Footer link target, e.g. to the opposite mode. */
   switchHref?: string;
+  /** `signin` only: where "Forgot password?" goes. Defaults to `#`. */
+  forgotHref?: string;
+  /**
+   * `signin` only: makes "Forgot password?" a button that calls this instead
+   * of a link, for a reset step shown in place.
+   */
+  onForgot?: () => void;
+  /**
+   * Extra props for the email field, applied over the card's own: an
+   * `errorMessage` to say what is wrong when the browser rejects it.
+   */
+  emailProps?: Partial<InputProps>;
+  /**
+   * Extra props for the password field, applied over the card's own: your
+   * auth library's `minLength`, `autoComplete`, an `errorMessage`.
+   */
+  passwordProps?: Partial<InputProps>;
+  /**
+   * `signin` only: a form name for the Remember me checkbox, so its state
+   * arrives in `onSubmit`'s FormData ("on" when ticked). Unnamed by default.
+   */
+  rememberName?: string;
+  /**
+   * `verify` only: a form name for the code, so the digits typed so far
+   * arrive in `onSubmit`'s FormData when the button is pressed.
+   */
+  codeName?: string;
+  /**
+   * `signup` only: show the Full name field. Defaults to `true`; pass `false`
+   * when your app asks for the name later, or not at all.
+   */
+  nameField?: boolean;
   /**
    * Heading level for the card title. Defaults to `1`, because on a real
    * sign-in screen the card *is* the page. Drop it to `2`+ wherever the card
@@ -138,6 +197,9 @@ export function AuthCard({
   email,
   codeLength = 6,
   onComplete,
+  code: codeProp,
+  onCodeChange,
+  codeInvalid = false,
   onResend,
   layout = "stacked",
   providers = ["google", "apple", "github"],
@@ -148,16 +210,31 @@ export function AuthCard({
   centered = false,
   confirmPassword = false,
   footnote,
+  terms,
+  status,
+  beforeSubmit,
   onSubmit,
   onProvider,
   switchHref = "#",
+  forgotHref = "#",
+  onForgot,
+  emailProps,
+  passwordProps,
+  rememberName,
+  codeName,
+  nameField = true,
   headingLevel = 1,
   className,
 }: AuthCardProps) {
   const localize = useTemplateCopy();
   const TitleHeading = `h${headingLevel}` as const;
   const [remember, setRemember] = useState(true);
-  const [code, setCode] = useState("");
+  const [ownCode, setOwnCode] = useState("");
+  const code = codeProp ?? ownCode;
+  const setCode = (next: string) => {
+    if (codeProp === undefined) setOwnCode(next);
+    onCodeChange?.(next);
+  };
   const copy = COPY[mode];
   const signup = mode === "signup";
   const verify = mode === "verify";
@@ -227,7 +304,9 @@ export function AuthCard({
             (verify && email ? (
               <>
                 Enter the code we sent to{" "}
-                <span className="text-body-medium text-text-primary">{email}</span>{" "}
+                {/* On its own line when it does not fit the rest of this one,
+                    rather than broken at a hyphen inside the address. */}
+                <span className="inline-block max-w-full break-all text-body-medium text-text-primary">{email}</span>{" "}
                 to finish signing in.
               </>
             ) : (
@@ -249,12 +328,14 @@ export function AuthCard({
               length={codeLength}
               groupEvery={codeLength % 2 === 0 ? codeLength / 2 : undefined}
               aria-label="Verification code"
+              isInvalid={codeInvalid}
               className="justify-start"
             />
+            {codeName ? <input type="hidden" name={codeName} value={code} /> : null}
           </div>
         ) : null}
 
-        {signup && !confirmPassword ? (
+        {signup && !confirmPassword && nameField ? (
           <Input name="name" label="Full name" placeholder="Ada Lovelace" isRequired />
         ) : null}
 
@@ -267,6 +348,7 @@ export function AuthCard({
           autoComplete="email"
           hint={signup ? "We use this to contact you, and never share it." : undefined}
           isRequired
+          {...emailProps}
         />
         )}
 
@@ -282,6 +364,7 @@ export function AuthCard({
               placeholder="At least 8 characters"
               autoComplete="new-password"
               isRequired
+              {...passwordProps}
             />
             <Input
               name="confirmPassword"
@@ -300,27 +383,43 @@ export function AuthCard({
             placeholder={signup ? "At least 8 characters" : "Enter your password"}
             autoComplete={signup ? "new-password" : "current-password"}
             isRequired
+            {...passwordProps}
           />
         )}
 
         {signup || verify ? null : (
           <div className="flex items-center justify-between">
-            <Checkbox size="sm" isSelected={remember} onChange={setRemember}>
+            <Checkbox size="sm" name={rememberName} isSelected={remember} onChange={setRemember}>
               Remember me
             </Checkbox>
-            <LinkButton href="#">Forgot password?</LinkButton>
+            {onForgot ? (
+              <LinkButton onClick={onForgot}>Forgot password?</LinkButton>
+            ) : (
+              <LinkButton href={forgotHref}>Forgot password?</LinkButton>
+            )}
           </div>
         )}
 
-        <Button type="submit" className="w-full">
-          {copy.cta}
-        </Button>
+        {verify ? null : beforeSubmit}
+
+        {status ? (
+          <div className="flex flex-col">
+            <Button type="submit" className="w-full">
+              {copy.cta}
+            </Button>
+            {status}
+          </div>
+        ) : (
+          <Button type="submit" className="w-full">
+            {copy.cta}
+          </Button>
+        )}
 
         {/* The split layout carries its terms line under the card instead,
             through `footnote`, so it does not crowd the CTA. */}
         {signup && !footnote ? (
           <p className="text-caption-1-regular text-text-tertiary">
-            By creating an account you agree to our Terms of Service and Privacy Policy.
+            {terms ?? "By creating an account you agree to our Terms of Service and Privacy Policy."}
           </p>
         ) : null}
       </form>

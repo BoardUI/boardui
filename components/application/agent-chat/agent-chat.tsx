@@ -21,14 +21,13 @@ import { AgentThinking } from "@/components/application/agent-thinking/agent-thi
 import { starterNav, useStarterBase } from "@/components/application/app-shell/app-shell";
 import { ProOfferCard } from "@/components/application/app-shell/pro-offer-card";
 import { DashboardSidebar } from "@/components/application/dashboard/dashboard-sidebar";
-import { IconButton } from "@/components/base/buttons/icon-button";
 import { cx } from "@/utils/cx";
 
 /**
  * A working chat app, wired to the `/api/chat` runtime.
  *
  * Built only from free components — the free `sidebar`, AgentThinking,
- * ComposerLoader, IconButton — so the whole screen can ship in a public
+ * ComposerLoader, Button — so the whole screen can ship in a public
  * starter repo without giving away anything sold as Pro. It follows the Pro AI
  * chat template's geometry (12px page frame, 16px gap, the 260px sidebar card,
  * a rounded-3xl chat surface) so a starter and a purchased template read as
@@ -424,8 +423,10 @@ export function AgentChat({
                   : "border-transparent",
               )}
             >
-              <IconButton
-                icon={navOpen ? RiCloseLine : RiMenuLine}
+              <Button
+                variant="secondary"
+                iconOnly
+                leadingIcon={navOpen ? RiCloseLine : RiMenuLine}
                 size="small"
                 aria-label="Open navigation"
                 onClick={() => setNavOpen((open) => !open)}

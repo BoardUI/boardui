@@ -13,7 +13,7 @@ import {
   type Ref,
 } from "react";
 import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
-import { IconButton } from "@/components/base/buttons/icon-button";
+import { Button } from "@/components/base/buttons/button";
 import { useDirection } from "@/components/foundations/direction/direction";
 import { inlineScrollOffset, scrollOffsetForItem } from "@/utils/scroll-direction";
 import { cx } from "@/utils/cx";
@@ -178,15 +178,19 @@ export function Carousel({
     >
       {showArrows && count > 0 ? (
         <div className="flex items-center justify-end gap-2">
-          <IconButton
-            icon={RiArrowLeftSLine}
+          <Button
+            variant="secondary"
+            iconOnly
+            leadingIcon={RiArrowLeftSLine}
             size="small"
             aria-label="Previous slide"
             disabled={atStart}
             onClick={() => scrollToIndex(active - 1)}
           />
-          <IconButton
-            icon={RiArrowRightSLine}
+          <Button
+            variant="secondary"
+            iconOnly
+            leadingIcon={RiArrowRightSLine}
             size="small"
             aria-label="Next slide"
             disabled={atEnd}

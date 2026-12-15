@@ -43,7 +43,6 @@ export const PREVIEW_IMAGE_SLUGS = new Set<string>([
   "funnel-chart-card",
   "heatmap-chart-card",
   "home-dashboard",
-  "icon-button",
   "input",
   "input-otp",
   "line-chart-card",

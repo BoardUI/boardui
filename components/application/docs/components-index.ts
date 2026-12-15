@@ -40,7 +40,7 @@ const components: Entry[] = [
   { name: "Announcement", href: "/components/announcement", description: "Dismissible banner for product news.", tier: "free", status: "shipped" },
   { name: "Avatar", href: "/components/avatar", description: "User photo with initials fallback.", tier: "free", status: "shipped" },
   { name: "Breadcrumb", href: "/components/breadcrumb", description: "Path trail with collapsing levels.", tier: "free", status: "shipped" },
-  { name: "Button", href: "/components/button", description: "Primary, secondary, and danger actions.", tier: "free", status: "shipped" },
+  { name: "Button", href: "/components/button", description: "Primary, secondary, ghost, and danger actions, labeled or icon-only.", tier: "free", status: "shipped" },
   { name: "Button Group", href: "/components/button-group", description: "Fused row of selectable buttons.", tier: "free", status: "shipped" },
   { name: "Carousel", href: "/components/carousel", description: "Slide through cards with snap, arrows and dots.", tier: "free", status: "shipped", isNew: true },
   { name: "Checkbox", href: "/components/checkbox", description: "Animated tick, card variant, two sizes.", tier: "free", status: "shipped" },
@@ -57,7 +57,6 @@ const components: Entry[] = [
   { name: "Drawer", href: "/components/drawer", description: "Side panels and bottom sheets from any edge.", tier: "free", status: "shipped", isNew: true },
   { name: "Dropdown", href: "/components/dropdown", description: "Composable menus - teams, models, actions.", tier: "free", status: "shipped" },
   { name: "File Upload", href: "/components/file-upload", description: "Drag, validate, and track upload progress.", tier: "free", status: "shipped" },
-  { name: "Icon Button", href: "/components/icon-button", description: "Square action button, icon only.", tier: "free", status: "shipped" },
   { name: "Input", href: "/components/input", description: "Text field with addons and validation.", tier: "free", status: "shipped" },
   { name: "Input OTP", href: "/components/input-otp", description: "One-time-code boxes with paste and autofill.", tier: "free", status: "shipped" },
   { name: "Link Button", href: "/components/link-button", description: "Inline text action styled like a link.", tier: "free", status: "shipped" },
@@ -108,6 +107,11 @@ const blocks: Entry[] = [
   { name: "Stat Cards", href: "/components/stat-cards", description: "KPI cards with delta chips or a footer band.", tier: "free", status: "shipped", isNew: true },
 ];
 
+const generativeUi: Entry[] = [
+  { name: "Places Map", href: "/components/places-map", description: "Map answer card for restaurants, hotels, cinemas, sights, flats and gyms.", tier: "pro", status: "shipped", isNew: true },
+  { name: "Weather", href: "/components/weather", description: "Weather answer card over a live sky that rains, snows and storms.", tier: "pro", status: "shipped", isNew: true },
+];
+
 const charts: Entry[] = [
   { name: "Revenue Chart", href: "/components/revenue-chart-card", description: "This year against last, area over a dashed line.", tier: "free", status: "shipped", isNew: true },
   { name: "Activity Rings", href: "/components/activity-rings-card", description: "Concentric progress rings, Apple style.", tier: "pro", status: "shipped" },
@@ -129,7 +133,12 @@ const charts: Entry[] = [
   { name: "Steps Chart", href: "/components/steps-card", description: "Daily steps with goal marker.", tier: "pro", status: "shipped" },
 ];
 
-const templates: Entry[] = [
+/**
+ * Every template with a docs page, free and Pro. Exported because the
+ * /templates collection page (app/(site)/templates/templates.ts) builds on
+ * this list, so a template added here shows up on both pages.
+ */
+export const TEMPLATE_ENTRIES: Entry[] = [
   { name: "Chat Starter", href: "/components/chat-starter", description: "Free, deployable chat on your own model key.", tier: "free", status: "shipped", isNew: true },
   { name: "Multi-agent Chat", href: "/components/multi-agent-chat", description: "Animated agents, individual and group chat, and a live avatar editor.", tier: "pro", status: "shipped", isNew: true },
   { name: "AI Chat", href: "/components/ai-chat", description: "Full chat app with code panel and composer.", tier: "pro", status: "shipped" },
@@ -137,19 +146,47 @@ const templates: Entry[] = [
   { name: "AI Profile", href: "/components/ai-profile", description: "Contributions profile with heatmap and charts.", tier: "pro", status: "shipped" },
   { name: "Finance Dashboard", href: "/components/finance-dashboard", description: "Cash-flow sankey, spending rings, and transactions table.", tier: "pro", status: "shipped", isNew: true },
   { name: "Home Dashboard", href: "/components/home-dashboard", description: "KPIs, revenue trend, and customers table.", tier: "pro", status: "shipped" },
+  { name: "HR Management", href: "/components/hr-management", description: "Headcount KPIs, hiring pipeline, and employees table.", tier: "pro", status: "shipped", isNew: true },
   { name: "Marketing Dashboard", href: "/components/marketing-dashboard", description: "Acquisition funnel, spend charts, and campaigns table.", tier: "pro", status: "shipped", isNew: true },
   { name: "Medical Profile", href: "/components/medical-profile", description: "Patient overview with health charts.", tier: "pro", status: "shipped" },
+  { name: "Places Map Chat", href: "/components/places-map-chat", description: "Assistant chat that answers on a live map, from restaurants to gyms.", tier: "pro", status: "shipped", isNew: true },
   { name: "Project Board", href: "/components/project-board", description: "Kanban workspace with ticket panels, comments, and token charts.", tier: "pro", status: "shipped", isNew: true },
+  { name: "Team Settings", href: "/components/team-settings", description: "Members, billing, integrations, and account security pages.", tier: "pro", status: "shipped", isNew: true },
+  { name: "Weather Chat", href: "/components/weather-chat", description: "Assistant chat that answers with the weather over a live sky.", tier: "pro", status: "shipped", isNew: true },
 ];
 
 /**
+ * The seven pages of Team Settings, each with a docs page of its own. The
+ * /components index shows them as seven cards where Team Settings would be
+ * one (`TEMPLATE_INDEX_ENTRIES`); the docs navigation, docs search and the
+ * /templates page list them from here too. They still install as that one
+ * template, which keeps its own entry in `TEMPLATE_ENTRIES` and its own page.
+ */
+export const TEAM_SETTINGS_PAGE_ENTRIES: Entry[] = [
+  { name: "Billing Page", href: "/components/billing-page", description: "Plan, usage, payment method, and invoices.", tier: "pro", status: "shipped", isNew: true },
+  { name: "Team Members", href: "/components/team-members", description: "Members table with roles, invites, and seats.", tier: "pro", status: "shipped", isNew: true },
+  { name: "Company Settings", href: "/components/company-settings", description: "Workspace profile, address, tax ID, and preferences.", tier: "pro", status: "shipped", isNew: true },
+  { name: "Integrations Page", href: "/components/integrations-page", description: "App directory, API keys, and webhook endpoints.", tier: "pro", status: "shipped", isNew: true },
+  { name: "Notification Settings", href: "/components/notification-settings", description: "Channel matrix, destinations, digest, and quiet hours.", tier: "pro", status: "shipped", isNew: true },
+  { name: "Account Settings", href: "/components/account-settings", description: "Profile, password, two-factor, passkeys, and sessions.", tier: "pro", status: "shipped", isNew: true },
+  { name: "Support Page", href: "/components/support-page", description: "Support requests, conversations, and system status.", tier: "pro", status: "shipped", isNew: true },
+];
+
+/** The Templates section of the index: Team Settings as its seven pages, in its place. */
+const TEMPLATE_INDEX_ENTRIES: Entry[] = TEMPLATE_ENTRIES.flatMap((entry) =>
+  entry.href === "/components/team-settings" ? TEAM_SETTINGS_PAGE_ENTRIES : [entry],
+);
+
+/**
  * `wide` halves the column count: a template card shows a whole app screen,
- * which is unreadable at a third of the width.
+ * and a Generative UI card is 522 to 699px wide, both unreadable at a third
+ * of the width.
  */
 export const COMPONENT_SECTIONS: { title: string; blurb: string; entries: Entry[]; wide?: boolean }[] = [
   { title: "Foundations", blurb: "The tokens everything else is built on.", entries: foundations },
+  { title: "Generative UI", blurb: "Answers an assistant draws in the chat.", entries: generativeUi, wide: true },
   { title: "Base", blurb: "The everyday building blocks.", entries: components },
   { title: "Blocks", blurb: "Larger assemblies, ready to drop in.", entries: blocks },
   { title: "Charts", blurb: "Data cards for dashboards.", entries: charts },
-  { title: "Templates", blurb: "Complete screens, wired together.", entries: templates, wide: true },
+  { title: "Templates", blurb: "Complete screens, wired together.", entries: TEMPLATE_INDEX_ENTRIES, wide: true },
 ];

@@ -1,109 +1,55 @@
-import type {
-  AnchorHTMLAttributes,
-  ButtonHTMLAttributes,
-  ComponentType,
-  Ref,
-} from "react";
-import { cx, sortCx } from "@/utils/cx";
-import { directionalIconClass } from "@/utils/directional-icon";
+import type { ComponentType } from "react";
+import {
+  Button,
+  ButtonLink,
+  type ButtonLinkProps,
+  type ButtonProps,
+} from "@/components/base/buttons/button";
 
 /**
- * Figma source: Board UI → dashboard 1 icon-only buttons (notification button
- * node 3731:3035, table row actions nodes 3731:3284/3287/3290).
+ * Deprecated: icon-only buttons are part of `Button` now, in every variant
+ * (primary, secondary, ghost, danger) and size (medium, small, xs):
  *
- * Square icon-only button. Unlike `Button` (whose small size is radius/lg with
- * an 18px icon), the icon button keeps radius/2lg (10px) at both sizes:
+ *   <Button variant="secondary" iconOnly leadingIcon={RiEditLine} aria-label="Edit" />
  *
- *            container   padding   icon
- *   medium   36×36       8         20×20
- *   small    32×32       8         16×16
+ * This file stays so `npx boardui add icon-button` and existing
+ * `IconButton` imports keep working. It renders `Button` / `ButtonLink` in
+ * icon-only mode, secondary by default, and also takes a `variant`.
  *
- * One variant in the designs: secondary (white fill, border/button/default,
- * shadow/xs). Hover/active/disabled states reuse the secondary Button tokens.
+ * One visible change from the old standalone component: small is Button's
+ * small square (32px, 8px radius, 18px icon) instead of a 10px radius and a
+ * 16px icon. Medium is unchanged (36px, 10px radius, 20px icon).
  */
-
-type IconButtonSize = "medium" | "small";
 
 type IconComponent = ComponentType<{
   className?: string;
   "aria-hidden"?: boolean | "true" | "false";
 }>;
 
-export interface IconButtonProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+type IconOnlyProps = "iconOnly" | "leadingIcon" | "trailingIcon" | "children" | "size";
+
+/** @deprecated Use `<Button iconOnly leadingIcon={…} aria-label="…" />`. */
+export interface IconButtonProps extends Omit<ButtonProps, IconOnlyProps> {
   icon: IconComponent;
-  size?: IconButtonSize;
-  /** Accessible name — required since there is no visible label. */
+  size?: "medium" | "small" | "xs";
+  /** Accessible name, required since there is no visible label. */
   "aria-label": string;
-  ref?: Ref<HTMLButtonElement>;
 }
 
-export interface IconLinkButtonProps
-  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children"> {
+/** @deprecated Use `<ButtonLink iconOnly leadingIcon={…} aria-label="…" />`. */
+export interface IconLinkButtonProps extends Omit<ButtonLinkProps, IconOnlyProps> {
   icon: IconComponent;
-  size?: IconButtonSize;
-  /** Accessible name — required since there is no visible label. */
+  size?: "medium" | "small" | "xs";
+  /** Accessible name, required since there is no visible label. */
   "aria-label": string;
-  ref?: Ref<HTMLAnchorElement>;
 }
 
-const styles = sortCx({
-  base: [
-    "relative inline-flex shrink-0 items-center justify-center overflow-visible rounded-2lg",
-    "bg-background-primary-default text-foreground-icon-primary",
-    "border border-border-button-default shadow-xs",
-    "select-none cursor-pointer",
-    "transition-[background-color,border-color,box-shadow,color] duration-150 ease",
-    "outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-border-focus-ring",
-    "hover:bg-background-primary-hover hover:border-border-button-hover",
-    "active:bg-background-primary-active active:border-border-button-active",
-    "disabled:cursor-not-allowed disabled:bg-background-primary-disabled disabled:border-border-button-default disabled:text-icon-button-disabled-foreground disabled:opacity-60 disabled:shadow-none",
-  ].join(" "),
-  size: {
-    medium: "size-9",
-    small: "size-8",
-  },
-  icon: {
-    medium: "size-5 shrink-0",
-    small: "size-4 shrink-0",
-  },
-});
-
-export function IconButton({
-  icon: Icon,
-  size = "medium",
-  className,
-  type = "button",
-  ref,
-  ...props
-}: IconButtonProps) {
-  return (
-    <button
-      ref={ref}
-      type={type}
-      className={cx(styles.base, styles.size[size], className)}
-      {...props}
-    >
-      <Icon className={cx(styles.icon[size], directionalIconClass(Icon))} aria-hidden />
-    </button>
-  );
+/** @deprecated Use `<Button iconOnly leadingIcon={…} aria-label="…" />`. */
+export function IconButton({ icon, variant = "secondary", ...props }: IconButtonProps) {
+  return <Button {...props} variant={variant} iconOnly leadingIcon={icon} />;
 }
 
-/** Anchor counterpart to IconButton for external and navigational actions. */
-export function IconLinkButton({
-  icon: Icon,
-  size = "medium",
-  className,
-  ref,
-  ...props
-}: IconLinkButtonProps) {
-  return (
-    <a
-      ref={ref}
-      className={cx(styles.base, styles.size[size], className)}
-      {...props}
-    >
-      <Icon className={cx(styles.icon[size], directionalIconClass(Icon))} aria-hidden />
-    </a>
-  );
+/** @deprecated Use `<ButtonLink iconOnly leadingIcon={…} aria-label="…" />`. */
+export function IconLinkButton({ icon, variant = "secondary", ...props }: IconLinkButtonProps) {
+  return <ButtonLink {...props} variant={variant} iconOnly leadingIcon={icon} />;
 }

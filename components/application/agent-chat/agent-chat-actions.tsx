@@ -129,7 +129,7 @@ export function AgentChatActions({
 }
 
 /** DropdownTrigger is itself a button, so both controls share plain classes
- *  rather than wrapping an IconButton (which would nest one button in another). */
+ *  rather than wrapping an icon-only Button (which would nest one button in another). */
 const ACTION_BUTTON = cx(
   "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md",
   "text-foreground-icon-secondary transition-colors duration-150 ease",

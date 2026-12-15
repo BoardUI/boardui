@@ -30,13 +30,15 @@ import { cx } from "@/utils/cx";
 export interface DateCalendarProps<T extends DateValue> extends Omit<AriaCalendarProps<T>, "className" | "children" | "visibleDuration"> {
   /** Mark today with a dot. Default true. */
   showToday?: boolean;
+  /** Fill the container's width, the days spread evenly across it. Default false (326px). */
+  fullWidth?: boolean;
   className?: string;
 }
 
-export function DateCalendar<T extends DateValue>({ showToday = true, className, ...props }: DateCalendarProps<T>) {
+export function DateCalendar<T extends DateValue>({ showToday = true, fullWidth = false, className, ...props }: DateCalendarProps<T>) {
   return (
-    <AriaCalendar {...props} className={cx("inline-flex outline-none", className)}>
-      <MonthPanel offset={0} showPrev showNext showToday={showToday} />
+    <AriaCalendar {...props} className={cx(fullWidth ? "flex w-full outline-none" : "inline-flex outline-none", className)}>
+      <MonthPanel offset={0} showPrev showNext showToday={showToday} fullWidth={fullWidth} />
     </AriaCalendar>
   );
 }
@@ -47,12 +49,15 @@ export interface DateRangeCalendarProps<T extends DateValue>
   visibleMonths?: 1 | 2;
   /** Mark today with a dot. Default true. */
   showToday?: boolean;
+  /** Fill the container's width, the days spread evenly across it. Default false (326px a month). */
+  fullWidth?: boolean;
   className?: string;
 }
 
 export function DateRangeCalendar<T extends DateValue>({
   visibleMonths = 2,
   showToday = true,
+  fullWidth = false,
   className,
   ...props
 }: DateRangeCalendarProps<T>) {
@@ -60,16 +65,16 @@ export function DateRangeCalendar<T extends DateValue>({
     <AriaRangeCalendar
       {...props}
       visibleDuration={{ months: visibleMonths }}
-      className={cx("inline-flex outline-none", className)}
+      className={cx(fullWidth ? "flex w-full outline-none" : "inline-flex outline-none", className)}
     >
-      <div className="flex flex-wrap justify-center gap-2">
+      <div className={cx("flex flex-wrap justify-center gap-2", fullWidth && "w-full")}>
         {visibleMonths === 2 ? (
           <>
-            <MonthPanel offset={0} showPrev showToday={showToday} />
-            <MonthPanel offset={1} showNext showToday={showToday} />
+            <MonthPanel offset={0} showPrev showToday={showToday} fullWidth={fullWidth} />
+            <MonthPanel offset={1} showNext showToday={showToday} fullWidth={fullWidth} />
           </>
         ) : (
-          <MonthPanel offset={0} showPrev showNext showToday={showToday} />
+          <MonthPanel offset={0} showPrev showNext showToday={showToday} fullWidth={fullWidth} />
         )}
       </div>
     </AriaRangeCalendar>

@@ -25,7 +25,7 @@ import type { ColumnDef, PaginationState, SortingState } from "@tanstack/react-t
 import { Avatar } from "@/components/base/avatar/avatar";
 import { Chip } from "@/components/base/badges/chip";
 import { StatusDot } from "@/components/base/badges/status-dot";
-import { IconButton } from "@/components/base/buttons/icon-button";
+import { Button } from "@/components/base/buttons/button";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
 import {
   Dropdown,
@@ -238,7 +238,7 @@ function SortChevron({ dir }: { dir: false | "asc" | "desc" }) {
   ));
 }
 
-/** Icon-only row action with a tooltip label - `IconButton` (a plain
+/** Icon-only row action with a tooltip label - the icon-only `Button` (a plain
  *  `<button>`) is wrapped in `Focusable` so react-aria's `TooltipTrigger`
  *  can attach hover/focus behavior. */
 function RowActionButton({
@@ -252,7 +252,7 @@ function RowActionButton({
   return localize((
     <TooltipTrigger delay={200}>
       <Focusable>
-        <IconButton icon={icon} size="small" aria-label={label} />
+        <Button variant="secondary" iconOnly leadingIcon={icon} size="small" aria-label={label} />
       </Focusable>
       <Tooltip size="md">{label}</Tooltip>
     </TooltipTrigger>
@@ -267,8 +267,8 @@ const MORE_MENU_ACTIONS = [
 ] as const;
 
 /** The "⋮" action: tooltip on hover, contextual dropdown menu on click. The
- *  trigger is styled to match `IconButton`'s small secondary recipe (nesting
- *  the real IconButton inside DropdownTrigger would nest <button>s). */
+ *  trigger is styled to match the small secondary icon-only `Button` (nesting
+ *  the real Button inside DropdownTrigger would nest <button>s). */
 function RowMoreMenu({ name }: { name: string }) {
   const localize = useTemplateCopy();
   const [isOpen, setIsOpen] = useState(false);
@@ -278,14 +278,14 @@ function RowMoreMenu({ name }: { name: string }) {
         <DropdownTrigger
           aria-label={`More actions for ${name}`}
           className={cx(
-            "relative inline-flex size-8 shrink-0 items-center justify-center rounded-2lg",
+            "relative inline-flex size-8 shrink-0 items-center justify-center rounded-lg",
             "border border-border-button-default bg-background-primary-default text-foreground-icon-primary shadow-xs",
             "transition-[background-color,border-color,box-shadow,color] duration-150 ease",
             "hover:border-border-button-hover hover:bg-background-primary-hover",
             isOpen && "border-border-button-active bg-background-primary-active",
           )}
         >
-          <RiMore2Fill className="size-4 shrink-0" aria-hidden />
+          <RiMore2Fill className="size-[18px] shrink-0" aria-hidden />
         </DropdownTrigger>
         <Tooltip size="md">More actions</Tooltip>
       </TooltipTrigger>
@@ -618,9 +618,9 @@ export function DataTableExample({
                 </TableCell>
                 <TableCell className={colWidths.actions}>
                   <div className="flex items-center justify-end gap-2.5">
-                    <Skeleton className="size-8 rounded-2lg" />
-                    <Skeleton className="size-8 rounded-2lg" />
-                    <Skeleton className="size-8 rounded-2lg" />
+                    <Skeleton className="size-8 rounded-lg" />
+                    <Skeleton className="size-8 rounded-lg" />
+                    <Skeleton className="size-8 rounded-lg" />
                   </div>
                 </TableCell>
               </TableRow>

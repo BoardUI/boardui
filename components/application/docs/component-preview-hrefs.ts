@@ -56,6 +56,9 @@ export const PREVIEW_HREFS = [
   "/components/composer-panel",
   "/components/composer-attachments",
   "/components/questionnaire",
+  // Generative UI
+  "/components/places-map",
+  "/components/weather",
   // Templates and foundations
   "/components/home-dashboard",
   "/components/project-board",
@@ -64,6 +67,17 @@ export const PREVIEW_HREFS = [
   "/components/marketing-dashboard",
   "/components/finance-dashboard",
   "/components/hr-management",
+  // The chat each Generative UI card answers in
+  "/components/places-map-chat",
+  "/components/weather-chat",
+  // The pages of Team Settings
+  "/components/billing-page",
+  "/components/team-members",
+  "/components/company-settings",
+  "/components/integrations-page",
+  "/components/notification-settings",
+  "/components/account-settings",
+  "/components/support-page",
   "/components/auth-card",
   "/components/settings-modal",
   "/components/notification-center",
@@ -95,7 +109,6 @@ export const PREVIEW_HREFS = [
   "/components/color-picker",
   "/components/divider",
   "/components/drawer",
-  "/components/icon-button",
   "/components/input",
   "/components/input-otp",
   "/components/link-button",

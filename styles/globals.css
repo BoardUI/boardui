@@ -760,6 +760,29 @@ input[type="search"]::-webkit-search-cancel-button {
 .bui-table.bui-table-sm td {
   @apply px-2.5 py-1.5 text-body-2-medium;
 }
+/* The table's scroll container hides the native scrollbar: Table draws an
+ * overlay thumb instead (transparent track, no reserved gutter, visible only
+ * while the table scrolls sideways). While the
+ * columns overflow, Table sets --bui-table-fade-left/-right from the scroll
+ * position (physical sides, so RTL needs nothing extra) and the mask fades
+ * whichever edge still hides content. overscroll-behavior keeps a trackpad
+ * swipe at the end of the table from turning into browser back/forward. */
+.bui-table-scroller {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.bui-table-scroller::-webkit-scrollbar {
+  display: none;
+}
+[data-overflow] > .bui-table-scroller {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--bui-table-fade-left, 0px),
+    #000 calc(100% - var(--bui-table-fade-right, 0px)),
+    transparent
+  );
+}
 
 /* Agent Thinking (components/application/agent-thinking): the agent thinking state
  * above a chat composer. The label reuses the ai-chat-text-shimmer travel;
@@ -1041,8 +1064,14 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 @media (min-width: 640px) and (hover: hover) {
-  .landing-showcase-card:hover::after,
-  .landing-showcase-card:focus-within::after {
+  .landing-showcase-card:hover::after {
+    border-color: var(--color-border-button-hover);
+    box-shadow: inset 0 0 0 2px var(--color-border-button-hover);
+  }
+
+  /* Keyboard focus only: a clicked bookmark keeps the focus but not the ring.
+     Its own rule, so a browser without :has() still gets the hover above. */
+  .landing-showcase-card:has(:focus-visible)::after {
     border-color: var(--color-border-button-hover);
     box-shadow: inset 0 0 0 2px var(--color-border-button-hover);
   }

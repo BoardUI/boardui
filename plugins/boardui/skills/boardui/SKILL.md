@@ -11,7 +11,7 @@ description: >-
   let dark mode ride the tokens.
 metadata:
   author: BoardUI
-  version: 2026.11.26
+  version: 2026.12.15
 ---
 
 # Building UIs with BoardUI
@@ -48,7 +48,7 @@ Token families, the type scale, and rebranding (accent ramp, dark mode mechanics
 The catalog in [references/components.md](references/components.md) has every item; these are the calls that are not obvious from names alone:
 
 - **`table` vs `data-table`.** `table` is the styled React Aria table for simple listings. `data-table` (free) adds TanStack-powered sorting, selection, filtering, and pagination; reach for it whenever the data is real. Both must render from a `"use client"` module (see gotchas).
-- **Buttons.** `button` for contained actions, `icon-button` for icon-only, `link-button` for inline text actions with no container, `button-group` for segmented action rows, `social-button` for OAuth providers.
+- **Buttons.** `button` for contained actions, and for icon-only squares in any variant (`iconOnly` + `leadingIcon` + `aria-label`; `icon-button` is a deprecated wrapper), `link-button` for inline text actions with no container, `button-group` for segmented action rows, `social-button` for OAuth providers.
 - **Dashboards.** Compose from `stat-cards` (free KPI row) plus the Pro chart cards (`area-chart-card`, `line-chart-card`, `bar-list-card`, `earnings-chart-card`, `funnel-chart-card`, `sankey-chart-card`, `heatmap-chart-card`, and more). Each chart card is a finished, self-contained card: header, chart, legend, states. Do not build raw recharts unless no card fits.
 - **Agentic interfaces.** Free: `agent-thinking` (reasoning disclosure), `agent-log`, `composer-loader`. Pro: `composer` (the chat input with model/effort controls), `agent-progress`, `task-list`, `web-search`, `agent-limits-card`, `questionnaire` (the plan-mode questions an agent asks before committing, multiple or single select). An AI chat page composes `composer` + message list + `agent-thinking`/`agent-progress`.
 - **App shell.** `sidebar` (free) for navigation, `settings-modal`, `notification-center`, `auth-card` + `social-button` for sign-in, `announcement` for banners.

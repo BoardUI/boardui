@@ -165,6 +165,10 @@
   --color-foreground-icon-hover:         var(--color-black);
   --color-foreground-icon-secondary:     var(--color-neutral-500);
   --color-foreground-icon-tertiary:      var(--color-neutral-400);
+  /* The open sidebar tab's icon, on the tab row's raised thumb. One grey for
+     both themes: tertiary's dark value (neutral-600) sinks into the dark
+     thumb (neutral-700). */
+  --color-foreground-icon-sidebar-tab:   var(--color-neutral-400);
   --color-foreground-icon-quaternary:    var(--color-neutral-300);
   --color-foreground-icon-error:         var(--color-red-600);
   --color-foreground-icon-disabled:      var(--color-neutral-300);
@@ -422,6 +426,42 @@
   --gradient-button-danger-hover:     linear-gradient(180deg, var(--color-red-400) 0%, var(--color-red-500) 100%);
   --gradient-button-danger-active:    linear-gradient(180deg, var(--color-red-600) 0%, var(--color-red-700) 100%);
   --gradient-button-danger-disabled:  linear-gradient(180deg, var(--color-red-100) 0%, var(--color-red-200) 100%);
+
+  /* Map widgets (gen UI restaurants): glass cards and pins floating on a
+   * map, the soft blue action pills, and the grey wells in the detail panel. */
+  --color-map-glass-background:   color-mix(in srgb, var(--color-white) 80%, transparent);
+  --color-map-glass-border:       var(--color-white);
+  --color-map-control-background: color-mix(in srgb, var(--color-white) 60%, transparent);
+  --color-map-control-foreground: var(--color-neutral-950);
+  --color-map-pin-background:     color-mix(in srgb, var(--color-accent-100) 42%, transparent);
+  --color-map-pin-foreground:     var(--color-black);
+  --color-map-pin-edge:           color-mix(in srgb, var(--color-white) 60%, transparent);
+  --color-map-action-foreground:  var(--color-accent-600);
+  --color-map-panel-background:   var(--color-white);
+  --color-map-panel-well:         var(--color-gray-100);
+  /* Card outlines and table rules inside the panel. */
+  --color-map-panel-border:       var(--color-neutral-200);
+  --color-map-panel-border-hover: var(--color-neutral-300);
+  /* The comparison table's row rules. */
+  --color-map-panel-rule:         var(--color-neutral-200);
+  /* The composer floating over the full map: the composer's own faint lift in light. */
+  --shadow-map-composer:          0 1px 0.5px rgb(0 0 0 / 0.02), 0 4px 2px rgb(0 0 0 / 0.02);
+  /* The cinema seat plan: armchair seats and a lit screen. */
+  --color-map-seat-free:          var(--color-white);
+  --color-map-seat-taken:         var(--color-neutral-300);
+  --color-map-seat-taken-sheen:   color-mix(in srgb, var(--color-white) 30%, transparent);
+  --color-map-seat-hover:         var(--color-accent-100);
+  --color-map-screen:             var(--color-neutral-400);
+  --color-map-screen-light:       var(--color-neutral-200);
+  --color-map-screen-glow:        color-mix(in srgb, var(--color-white) 90%, transparent);
+  --color-map-rating:             var(--color-amber-400);
+  /* The stars' unlit part, and the dark stars on the review cards (Figma
+   * gray/200 and gray/800). */
+  --color-map-rating-empty:       var(--color-gray-200);
+  --color-map-rating-ink:         var(--color-gray-800);
+  --color-map-bar:                var(--color-accent-200);
+  --color-map-bar-hover:          var(--color-accent-300);
+  --color-map-bar-now:            var(--color-accent-500);
 }
 
 .dark {
@@ -634,6 +674,37 @@
   --color-chart-neutral: var(--color-neutral-800);
   --color-chart-agents-bar:        var(--color-purple-500);
   --color-chart-agents-bar-active: var(--color-purple-600);
+
+  /* Map widgets */
+  --color-map-glass-background:   color-mix(in srgb, var(--color-neutral-900) 80%, transparent);
+  --color-map-glass-border:       color-mix(in srgb, var(--color-white) 10%, transparent);
+  --color-map-control-background: color-mix(in srgb, var(--color-neutral-900) 60%, transparent);
+  --color-map-control-foreground: var(--color-neutral-50);
+  --color-map-pin-background:     color-mix(in srgb, var(--color-neutral-900) 60%, transparent);
+  --color-map-pin-foreground:     var(--color-white);
+  --color-map-pin-edge:           color-mix(in srgb, var(--color-white) 28%, transparent);
+  --color-map-action-foreground:  var(--color-accent-300);
+  /* The detail panel steps up from dark: the panel deepest, its wells a step
+   * lighter, the cards inside them (primary surface) lighter again. */
+  --color-map-panel-background:   var(--color-neutral-925);
+  --color-map-panel-well:         color-mix(in srgb, var(--color-neutral-800) 45%, var(--color-neutral-900));
+  --color-map-panel-border:       color-mix(in srgb, var(--color-white) 8%, transparent);
+  --color-map-panel-border-hover: color-mix(in srgb, var(--color-white) 16%, transparent);
+  --color-map-panel-rule:         color-mix(in srgb, var(--color-white) 5%, transparent);
+  /* In dark, a real shadow, so the composer lifts off the night map. */
+  --shadow-map-composer:          0 1px 2px rgb(0 0 0 / 0.32), 0 8px 24px -2px rgb(0 0 0 / 0.48), 0 24px 56px -8px rgb(0 0 0 / 0.4);
+  --color-map-seat-free:          var(--color-neutral-500);
+  --color-map-seat-taken:         var(--color-neutral-800);
+  --color-map-seat-taken-sheen:   color-mix(in srgb, var(--color-white) 8%, transparent);
+  --color-map-seat-hover:         color-mix(in srgb, var(--color-accent-500) 35%, var(--color-neutral-500));
+  --color-map-screen:             var(--color-neutral-600);
+  --color-map-screen-light:       var(--color-neutral-200);
+  --color-map-screen-glow:        color-mix(in srgb, var(--color-neutral-200) 12%, transparent);
+  --color-map-rating-empty:       var(--color-neutral-700);
+  --color-map-rating-ink:         var(--color-neutral-100);
+  --color-map-bar:                var(--color-accent-800);
+  --color-map-bar-hover:          var(--color-accent-700);
+  --color-map-bar-now:            var(--color-accent-500);
 }
 
 /* Non-default accents (data-accent set by the accent engine) can land on a
@@ -652,6 +723,7 @@
   --color-foreground-icon-hover:      var(--color-foreground-icon-hover);
   --color-foreground-icon-secondary:  var(--color-foreground-icon-secondary);
   --color-foreground-icon-tertiary:   var(--color-foreground-icon-tertiary);
+  --color-foreground-icon-sidebar-tab: var(--color-foreground-icon-sidebar-tab);
   --color-foreground-icon-quaternary: var(--color-foreground-icon-quaternary);
   --color-foreground-icon-error:      var(--color-foreground-icon-error);
   --color-foreground-icon-disabled:   var(--color-foreground-icon-disabled);
@@ -835,6 +907,33 @@
   --color-chart-9-active: var(--color-chart-9-active);
   --color-chart-agents-bar:        var(--color-chart-agents-bar);
   --color-chart-agents-bar-active: var(--color-chart-agents-bar-active);
+
+  --color-map-glass-background:   var(--color-map-glass-background);
+  --color-map-glass-border:       var(--color-map-glass-border);
+  --color-map-control-background: var(--color-map-control-background);
+  --color-map-control-foreground: var(--color-map-control-foreground);
+  --color-map-pin-background:     var(--color-map-pin-background);
+  --color-map-pin-foreground:     var(--color-map-pin-foreground);
+  --color-map-pin-edge:           var(--color-map-pin-edge);
+  --color-map-action-foreground:  var(--color-map-action-foreground);
+  --color-map-panel-background:   var(--color-map-panel-background);
+  --color-map-panel-well:         var(--color-map-panel-well);
+  --color-map-panel-border:       var(--color-map-panel-border);
+  --color-map-panel-border-hover: var(--color-map-panel-border-hover);
+  --color-map-panel-rule:         var(--color-map-panel-rule);
+  --color-map-seat-free:          var(--color-map-seat-free);
+  --color-map-seat-taken:         var(--color-map-seat-taken);
+  --color-map-seat-taken-sheen:   var(--color-map-seat-taken-sheen);
+  --color-map-seat-hover:         var(--color-map-seat-hover);
+  --color-map-screen:             var(--color-map-screen);
+  --color-map-screen-light:       var(--color-map-screen-light);
+  --color-map-screen-glow:        var(--color-map-screen-glow);
+  --color-map-rating:             var(--color-map-rating);
+  --color-map-rating-empty:       var(--color-map-rating-empty);
+  --color-map-rating-ink:         var(--color-map-rating-ink);
+  --color-map-bar:                var(--color-map-bar);
+  --color-map-bar-hover:          var(--color-map-bar-hover);
+  --color-map-bar-now:            var(--color-map-bar-now);
 }
 
 /* ---------------------------------------------------------------------------

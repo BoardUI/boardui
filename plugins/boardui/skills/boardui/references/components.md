@@ -1,6 +1,6 @@
 # BoardUI component catalog
 
-Every installable BoardUI item, generated from the live registry (version 2026.11.26). Names are exact. Free items install with `npx boardui@latest add <name>`; Pro items need a BoardUI Pro license (https://www.boardui.com/pricing) activated once with `npx boardui@latest login <key>`.
+Every installable BoardUI item, generated from the live registry (version 2026.12.15). Names are exact. Free items install with `npx boardui@latest add <name>`; Pro items need a BoardUI Pro license (https://www.boardui.com/pricing) activated once with `npx boardui@latest login <key>`.
 
 One usage example is inlined per item. For the full snippet set (variants, sizes, states) ask the BoardUI MCP server's get_usage_examples tool, or fetch the item JSON at https://www.boardui.com/r/<name>.json (free items).
 
@@ -795,7 +795,7 @@ export function Example() {
 
 ### Button
 
-Primary, secondary, ghost, and danger buttons in three sizes with icon support.
+Primary, secondary, ghost, and danger buttons in three sizes, with leading and trailing icons and square icon-only buttons in every variant.
 
 - Docs: https://www.boardui.com/components/button
 - Install: `npx boardui@latest add button`
@@ -823,26 +823,30 @@ export function Example() {
 
 ### Icon Button
 
-Square icon-only button in two sizes.
+Deprecated: Button's icon-only mode under its old name, kept so existing IconButton imports keep working. New code uses Button with iconOnly.
 
-- Docs: https://www.boardui.com/components/icon-button
+- Docs: https://www.boardui.com/components/button#icon-buttons
 - Install: `npx boardui@latest add icon-button`
 - Registry JSON: https://www.boardui.com/r/icon-button.json
 
 Usage:
 
 ```tsx
-import { RiEditLine, RiNotificationLine } from "@remixicon/react";
-import { IconButton } from "@/components/base/buttons/icon-button";
+import { RiAddLine, RiDeleteBinLine, RiEditLine, RiShareLine } from "@remixicon/react";
+import { Button, ButtonLink } from "@/components/base/buttons/button";
 
-export function Example() {
-  return (
-    <div className="flex items-center gap-3">
-      <IconButton icon={RiNotificationLine} aria-label="Notifications" />
-      <IconButton icon={RiEditLine} aria-label="Edit" />
-    </div>
-  );
-}
+{/* Every variant has a square icon-only form */}
+<Button iconOnly leadingIcon={RiAddLine} aria-label="Add" />
+<Button variant="secondary" iconOnly leadingIcon={RiEditLine} aria-label="Edit" />
+<Button variant="ghost" iconOnly leadingIcon={RiShareLine} aria-label="Share" />
+<Button variant="danger" iconOnly leadingIcon={RiDeleteBinLine} aria-label="Delete" />
+
+{/* Sizes: medium 36px (20px icon), small 32px (18px icon), xs 24px (14px icon) */}
+<Button variant="secondary" size="small" iconOnly leadingIcon={RiEditLine} aria-label="Edit" />
+<Button variant="secondary" size="xs" iconOnly leadingIcon={RiEditLine} aria-label="Edit" />
+
+{/* No visible text, so aria-label (or aria-labelledby) is required */}
+<ButtonLink variant="secondary" iconOnly leadingIcon={RiShareLine} href="/share" aria-label="Share" />
 ```
 
 ### Link Button
@@ -1792,7 +1796,7 @@ export function Example() {
 
 ### Sidebar
 
-The floating dashboard sidebar with team menu, nav, announcement, and user menu.
+The floating dashboard sidebar with a tab row (Home, Chat, Team), quick search, nav rows, the team menu, and the user menu.
 
 - Docs: https://www.boardui.com/components/sidebar
 - Install: `npx boardui@latest add sidebar`
@@ -1815,7 +1819,7 @@ export function Example() {
 
 ### Settings Modal
 
-Controlled multi-page settings dialog with General, Profile, Tools, and Storage views.
+Controlled settings dialog with twelve working pages: General, Profile, Appearance, Billing, Rules and Workflows, Tools, Storage, Desktop app, Plugins, Developer, Skills, and Git.
 
 - Docs: https://www.boardui.com/components/settings-modal
 - Install: `npx boardui@latest add settings-modal`
@@ -2211,6 +2215,278 @@ const files: ComposerAttachment[] = [
 
 export function Example() {
   return <ComposerWithAttachments attachments={files} />;
+}
+```
+
+### Weather
+
+The generative UI answer card for weather: now, the week ahead and today's temperature, rain or wind chart, over a live WebGL sky drawn for the forecast: sunny with a lens-flared sun, cloudy, rain, snow, a thunderstorm with lightning, or fog.
+
+- Docs: https://www.boardui.com/components/weather
+- Install: `npx boardui@latest login YOUR_LICENSE_KEY` once, then `npx boardui@latest add weather`. Requires a BoardUI Pro license (https://www.boardui.com/pricing).
+
+Usage:
+
+```tsx
+"use client";
+
+// npx boardui@latest add weather
+import { GenUiWeather } from "@/components/application/gen-ui/weather/gen-ui-weather";
+
+export function WeatherAnswer() {
+  // 522px wide at most. Below 432px the stats tighten and the sun moves aside.
+  return (
+    <div className="mx-auto max-w-[699px] py-14">
+      <GenUiWeather />
+    </div>
+  );
+}
+```
+
+### Places Map
+
+The generative UI answer card for places, without any places of its own: a styled MapLibre map with pins and a column of cards that follows it, expanding into a full-screen map with a detail panel. Every places-map kind (restaurants, hotels, cinemas, things to do, flats, gyms) is built on it, and it takes your own places, cards, pins and panel.
+
+- Docs: https://www.boardui.com/components/places-map#your-own
+- Install: `npx boardui@latest login YOUR_LICENSE_KEY` once, then `npx boardui@latest add places-map`. Requires a BoardUI Pro license (https://www.boardui.com/pricing).
+
+Usage:
+
+```tsx
+// npx boardui@latest add places-map
+import { GenUiPlaces } from "@/components/application/gen-ui/places/gen-ui-places";
+import { PlaceDetailPanel, PlaceHeader } from "@/components/application/gen-ui/places/place-panel";
+import { PlaceRowCard, PlaceTileCard, routeAction } from "@/components/application/gen-ui/places/place-ui";
+
+// Any place with an id, a name and where it is; the rest is up to its card and panel.
+const card = (shop: Bookshop) => ({
+  id: shop.id,
+  name: shop.name,
+  thumb: shop.photos[0].src,
+  meta: `${shop.rating} - Bookshop`,
+  line: shop.street,
+});
+
+<GenUiPlaces
+  places={shops}
+  initialIds={shops.slice(0, 6).map((s) => s.id)}
+  label="Bookshops on a map"
+  renderCard={(shop, variant, onOpen) =>
+    variant === "row" ? (
+      <PlaceRowCard info={card(shop)} actions={[routeAction(shop, true)]} onOpen={onOpen} />
+    ) : variant === "tile" ? (
+      <PlaceTileCard info={card(shop)} actions={[routeAction(shop, true)]} onOpen={onOpen} />
+    ) : (
+      <PlaceTileCard info={card(shop)} /> // on the detail map: nothing interactive
+    )
+  }
+  pin={(shop) => ({ text: shop.rating.toFixed(1), label: `${shop.name}, rated ${shop.rating}` })}
+  renderPanel={(shop, slot) => (
+    <PlaceDetailPanel placeId={shop.id} name={shop.name} photos={shop.photos} {...slot}>
+      <PlaceHeader
+        name={shop.name}
+        rating={shop.rating}
+        address={shop.address}
+        actions={[routeAction(shop, true)]}
+        description={shop.about}
+      />
+    </PlaceDetailPanel>
+  )}
+  stageRef={stageRef}
+  viewportRef={threadRef}
+/>
+```
+
+### Places Map - Restaurants
+
+A Places Map of restaurants: rating pins and a column of restaurant cards that follows the map as it moves, expanding into a full-screen map with a scrolling detail panel (photos, hours, reviews, what to order), plus table booking, filters, an itinerary, a comparison table and a single answer.
+
+- Docs: https://www.boardui.com/components/places-map#kinds
+- Install: `npx boardui@latest login YOUR_LICENSE_KEY` once, then `npx boardui@latest add places-map-restaurants`. Requires a BoardUI Pro license (https://www.boardui.com/pricing).
+
+Usage:
+
+```tsx
+"use client";
+
+import { useRef } from "react";
+// npx boardui@latest add places-map-restaurants
+import { GenUiRestaurants } from "@/components/application/gen-ui/restaurants/gen-ui-restaurants";
+
+export function RestaurantsAnswer() {
+  // The detail view fills the stage; the map window follows the thread.
+  const stageRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={stageRef} className="relative h-dvh overflow-hidden">
+      <div ref={threadRef} className="h-full overflow-y-auto">
+        <div className="mx-auto max-w-[699px] py-14">
+          <GenUiRestaurants stageRef={stageRef} viewportRef={threadRef} />
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### Places Map - Hotels
+
+A Places Map of hotels: nightly-price pins and a column of hotel cards that follows it, expanding into a full-screen map whose detail panel books a room (dates, guests, room types, the total and Reserve).
+
+- Docs: https://www.boardui.com/components/places-map#room-booking
+- Install: `npx boardui@latest login YOUR_LICENSE_KEY` once, then `npx boardui@latest add places-map-hotels`. Requires a BoardUI Pro license (https://www.boardui.com/pricing).
+
+Usage:
+
+```tsx
+"use client";
+
+import { useRef } from "react";
+// npx boardui@latest add places-map-hotels
+import { GenUiHotels } from "@/components/application/gen-ui/hotels/gen-ui-hotels";
+
+export function HotelsAnswer() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={stageRef} className="relative h-dvh overflow-hidden">
+      <div ref={threadRef} className="h-full overflow-y-auto">
+        <div className="mx-auto max-w-[699px] py-14">
+          <GenUiHotels stageRef={stageRef} viewportRef={threadRef} />
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### Places Map - Cinemas
+
+A Places Map of cinemas: ticket-price pins and a column of cinema cards that follows it, expanding into a full-screen map whose detail panel sells tickets (the day's showtimes, a seat plan, the total and Buy tickets).
+
+- Docs: https://www.boardui.com/components/places-map#tickets
+- Install: `npx boardui@latest login YOUR_LICENSE_KEY` once, then `npx boardui@latest add places-map-cinemas`. Requires a BoardUI Pro license (https://www.boardui.com/pricing).
+
+Usage:
+
+```tsx
+"use client";
+
+import { useRef } from "react";
+// npx boardui@latest add places-map-cinemas
+import { GenUiCinemas } from "@/components/application/gen-ui/cinemas/gen-ui-cinemas";
+
+export function CinemasAnswer() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={stageRef} className="relative h-dvh overflow-hidden">
+      <div ref={threadRef} className="h-full overflow-y-auto">
+        <div className="mx-auto max-w-[699px] py-14">
+          <GenUiCinemas stageRef={stageRef} viewportRef={threadRef} />
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### Places Map - Things to Do
+
+A Places Map of things to do: entry-price pins and a column of cards that say when each place is calm, expanding into a full-screen map whose detail panel charts popular times for every day of the week.
+
+- Docs: https://www.boardui.com/components/places-map#popular-times
+- Install: `npx boardui@latest login YOUR_LICENSE_KEY` once, then `npx boardui@latest add places-map-things-to-do`. Requires a BoardUI Pro license (https://www.boardui.com/pricing).
+
+Usage:
+
+```tsx
+"use client";
+
+import { useRef } from "react";
+// npx boardui@latest add places-map-things-to-do
+import { GenUiThingsToDo } from "@/components/application/gen-ui/things-to-do/gen-ui-things-to-do";
+
+export function ThingsToDoAnswer() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={stageRef} className="relative h-dvh overflow-hidden">
+      <div ref={threadRef} className="h-full overflow-y-auto">
+        <div className="mx-auto max-w-[699px] py-14">
+          <GenUiThingsToDo stageRef={stageRef} viewportRef={threadRef} />
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### Places Map - Flats to Rent
+
+A Places Map of flats to rent: monthly-rent pins and a column of cards with beds, size and the trip in, expanding into a full-screen map whose detail panel draws the floor plan to scale and books a viewing.
+
+- Docs: https://www.boardui.com/components/places-map#floor-plan
+- Install: `npx boardui@latest login YOUR_LICENSE_KEY` once, then `npx boardui@latest add places-map-flats`. Requires a BoardUI Pro license (https://www.boardui.com/pricing).
+
+Usage:
+
+```tsx
+"use client";
+
+import { useRef } from "react";
+// npx boardui@latest add places-map-flats
+import { GenUiFlats } from "@/components/application/gen-ui/flats/gen-ui-flats";
+
+export function FlatsAnswer() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={stageRef} className="relative h-dvh overflow-hidden">
+      <div ref={threadRef} className="h-full overflow-y-auto">
+        <div className="mx-auto max-w-[699px] py-14">
+          <GenUiFlats stageRef={stageRef} viewportRef={threadRef} />
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### Places Map - Gyms
+
+A Places Map of gyms: drop-in price pins and a column of cards with the rating and the last class, expanding into a full-screen map whose detail panel has the week's class timetable to book from.
+
+- Docs: https://www.boardui.com/components/places-map#timetable
+- Install: `npx boardui@latest login YOUR_LICENSE_KEY` once, then `npx boardui@latest add places-map-gyms`. Requires a BoardUI Pro license (https://www.boardui.com/pricing).
+
+Usage:
+
+```tsx
+"use client";
+
+import { useRef } from "react";
+// npx boardui@latest add places-map-gyms
+import { GenUiGyms } from "@/components/application/gen-ui/gyms/gen-ui-gyms";
+
+export function GymsAnswer() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={stageRef} className="relative h-dvh overflow-hidden">
+      <div ref={threadRef} className="h-full overflow-y-auto">
+        <div className="mx-auto max-w-[699px] py-14">
+          <GenUiGyms stageRef={stageRef} viewportRef={threadRef} />
+        </div>
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -2946,5 +3222,62 @@ export default function AiImageGenerationPage() {
   // Same shell as AI Chat, opened on the image-generation
   // thread: the right panel becomes the generations gallery.
   return <AiChatShell defaultScenario="image-generation" />;
+}
+```
+
+### Team Settings Template
+
+Six team settings pages and a Support page in the dashboard frame: people and roles, billing and invoices, company details, integrations and API keys, notifications, account security, and support requests.
+
+- Docs: https://www.boardui.com/components/team-settings
+- Install: `npx boardui@latest login YOUR_LICENSE_KEY` once, then `npx boardui@latest add template-team-settings`. Requires a BoardUI Pro license (https://www.boardui.com/pricing).
+
+Usage:
+
+```tsx
+import { BillingPage } from "@/components/application/team-settings/billing-page";
+
+export default function SettingsPage() {
+  // Billing, the settings root: the plan and seats, usage,
+  // payment method and invoices, inside the dashboard frame.
+  return <BillingPage />;
+}
+```
+
+### Weather Chat Template
+
+A chat that answers a weather question with the Weather card over a live sky: sunny, cloudy, rain, snow, a thunderstorm and fog, each on a route of its own.
+
+- Docs: https://www.boardui.com/components/weather-chat
+- Install: `npx boardui@latest login YOUR_LICENSE_KEY` once, then `npx boardui@latest add template-weather-chat`. Requires a BoardUI Pro license (https://www.boardui.com/pricing).
+
+Usage:
+
+```tsx
+// app/gen-ui-weather-rain/page.tsx
+import { GenUiWeatherDemo } from "@/components/application/gen-ui/weather/gen-ui-weather-demo";
+
+export default function Page() {
+  // The chat plays itself: the question types in, the agent
+  // thinks, then the Weather card lands with its sky.
+  return <GenUiWeatherDemo sky="rain" />;
+}
+```
+
+### Places Map Chat Template
+
+A chat that answers with a Places Map of restaurants, hotels, cinemas, things to do, flats to rent or gyms, as cards or tiles, plus restaurant booking, filters, an itinerary, a comparison, a single answer and a phone layout.
+
+- Docs: https://www.boardui.com/components/places-map-chat
+- Install: `npx boardui@latest login YOUR_LICENSE_KEY` once, then `npx boardui@latest add template-places-map-chat`. Requires a BoardUI Pro license (https://www.boardui.com/pricing).
+
+Usage:
+
+```tsx
+// app/gen-ui-restaurants/page.tsx
+import { GenUiRestaurantsDemo } from "@/components/application/gen-ui/restaurants/gen-ui-restaurants-demo";
+
+export default function Page() {
+  return <GenUiRestaurantsDemo />;
 }
 ```
